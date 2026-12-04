@@ -1,0 +1,29 @@
+node_modules
+.next
+.env.local
+.env*.local
+.DS_Store
+public/cesium
+next-env.d.ts
+tsconfig.tsbuildinfo
+.test-build
+
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.venv/
+.env
+dump.rdb
+
+# static edition build
+/out/
+/dist/
+/.next-static/
+/.static-stash/
+data/pop/
+
+# MapLibre worker copy (scripts/copy-maplibre.mjs)
+public/maplibre
+# Cloudflare local state
+.wrangler/
+.build-data/

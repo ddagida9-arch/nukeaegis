@@ -1,0 +1,34 @@
+# NUKE AEGIS 2.0 — build the static edition on GitHub and upload it to Cloudflare Pages (Direct Upload).
+# Building here instead of in Cloudflare keeps the Pages build quota (500/month on Free) untouched.
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  — token with "Account · Cloudflare Pages · Edit" only
+#   CLOUDFLARE_ACCOUNT_ID — your account id
+# Repository variables (optional): SITE_URL (https://nuke-aegis.pages.dev or your domain), AEGIS_EXTRA_CONNECT (API origin)
+# Not run from the environment this file was written in — check the first run in the Actions tab.
+name: deploy-cloudflare-pages
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+concurrency: { group: pages-deploy, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, deployments: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit -p tsconfig.json
+      - run: npm run test:guide
+      - run: npm run build:static
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          AEGIS_EXTRA_CONNECT: ${{ vars.AEGIS_EXTRA_CONNECT }}
+          NEXT_PUBLIC_ZERO_COST_MODE: 'true'
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist/static/public_html --project-name=nuke-aegis --branch=main --commit-dirty=true

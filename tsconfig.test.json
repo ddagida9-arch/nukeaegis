@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "outDir": ".test-build/x",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "files": [
+    "lib/explosion/logic.ts",
+    "lib/explosion/bombGltf.ts",
+    "components/explosion/AirburstHeightInput.tsx",
+    "components/explosion/BombMassInput.tsx",
+    "components/explosion/ExplosionTypeSelector.tsx",
+    "components/explosion/ExplosionControlPanel.tsx",
+    "components/explosion/CivilDefenseInfoPanel.tsx",
+    "components/explosion/i18n.ts",
+    "components/earth/places.ts",
+    "components/explosion/SoundSettings.tsx",
+    "lib/sound/bank.ts",
+    "components/earth/Icon.tsx",
+    "scripts/css-modules.d.ts"
+  ]
+}

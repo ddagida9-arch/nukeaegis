@@ -1,0 +1,92 @@
+# NUKE AEGIS 2.0 — Oracle Cloud Always Free helper server (ARM64, Ubuntu 24.04).
+# The PUBLIC site is on Cloudflare Pages. This server only runs: admin API + login, public data collection (worker),
+# database, scheduled jobs, backups, and (optional, profile "monitor") the 통합 상황실 Next.js server.
+# If this server is down or reclaimed, the Pages site keeps working with its static data.
+#
+#   sudo API_DOMAIN=api.example.com PAGES_ORIGIN=https://nuke-aegis.pages.dev bash deploy/oracle/install-oracle.sh
+#   afterwards always through the wrapper (it passes --env-file ../../.env):
+#   deploy/oracle/aegis.sh up -d --build                    # API + worker + db + redis + caddy
+#   deploy/oracle/aegis.sh --profile monitor up -d --build  # + 통합 상황실 (/monitor) Next.js server
+#
+# Sized for the CURRENT Always Free A1 allowance (Oracle docs, checked 2026-11-24): 1,500 OCPU-hours and
+# 9,000 GB-hours per month ≈ 2 OCPU · 12 GB. Re-check your own tenancy before changing the limits below.
+name: nuke-aegis
+services:
+  db:
+    build: { context: ., dockerfile: db.Dockerfile }
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kgdi
+      POSTGRES_USER: kgdi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    command: ["postgres", "-c", "shared_buffers=512MB", "-c", "max_connections=60", "-c", "work_mem=8MB"]
+    volumes: [dbdata:/var/lib/postgresql/data, ./backups:/backups]
+    mem_limit: 2g
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U kgdi -d kgdi"], interval: 10s, retries: 10 }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "200mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes: [redisdata:/data]
+    mem_limit: 300m
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 10s }
+
+  api:
+    build: ../../backend
+    restart: unless-stopped
+    env_file: ../../.env
+    environment: &backend_env
+      DATABASE_URL: postgresql+asyncpg://kgdi:${POSTGRES_PASSWORD}@db:5432/kgdi
+      REDIS_URL: redis://redis:6379/0
+      WEATHER_DATA_DIR: /data/weather
+      DISPERSION_DATA_DIR: /data/dispersion
+      SHELTER_FILES_DIR: /data/shelters
+      REPORT_STORE_DIR: /data/reports
+      # ZERO COST defaults (the .env may not override them by accident: change here AND in .env on purpose)
+      ZERO_COST_MODE: ${ZERO_COST_MODE:-true}
+      ENABLE_PAID_API: ${ENABLE_PAID_API:-false}
+      ENABLE_EXTERNAL_AI: ${ENABLE_EXTERNAL_AI:-false}
+      ENABLE_SERVER_REPORT: ${ENABLE_SERVER_REPORT:-false}
+    volumes: [wxdata:/data/weather, dispdata:/data/dispersion, shelterdata:/data/shelters, reportdata:/data/reports]
+    mem_limit: 1536m
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+
+  worker:
+    build: ../../backend
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    env_file: ../../.env
+    environment: *backend_env
+    volumes: [wxdata:/data/weather, dispdata:/data/dispersion, shelterdata:/data/shelters, reportdata:/data/reports]
+    mem_limit: 2g
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sys,redis; sys.exit(0 if redis.from_url(os.environ['REDIS_URL']).exists('worker:heartbeat') else 1)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  web:   # optional: the server edition's Next.js (통합 상황실 /monitor, admin screens)
+    profiles: [monitor]
+    build: { context: ../.., dockerfile: Dockerfile.web }
+    restart: unless-stopped
+    env_file: ../../.env
+    environment: { MONITOR_API_URL: "http://api:8000" }
+    volumes: ["../../public/aegis-config.js:/app/public/aegis-config.js:ro"]
+    mem_limit: 1536m
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN in .env (e.g. api.example.com)}
+      PAGES_ORIGIN: ${PAGES_ORIGIN:-https://nuke-aegis.pages.dev}
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddydata:/data, caddyconfig:/config]
+    mem_limit: 128m
+    depends_on: [api]
+
+volumes: { dbdata: {}, redisdata: {}, wxdata: {}, dispdata: {}, shelterdata: {}, reportdata: {}, caddydata: {}, caddyconfig: {} }

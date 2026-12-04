@@ -1,0 +1,433 @@
+{
+  "version": "2026-10-29",
+  "disclaimer": {
+    "ko": "이 화면은 민방위·재난대응 교육용입니다. 섬광·버섯구름·충격파는 시각 연출이며 크기·거리·시간은 실제 피해 범위를 나타내지 않습니다. 피해·위험 구역은 출처·버전·가정·불확실성이 기재되고 관리자 검토를 통과한 외부 모델 결과가 등록된 경우에만 별도 레이어로 표시됩니다. 실제 상황에서는 정부의 공식 경보와 안내를 따르십시오.",
+    "en": "Civil-defence education only. Flash, cloud and shock-wave visuals are illustrations; their size, distance and timing do not represent damage. Hazard areas are shown only from reviewed external model outputs with full provenance. In a real event follow official alerts."
+  },
+  "sources": {
+    "fema2022": {
+      "title": "Planning Guidance for Response to a Nuclear Detonation, 3rd ed.",
+      "org": "FEMA (U.S. Federal Emergency Management Agency)",
+      "year": 2022,
+      "url": "https://www.fema.gov/sites/default/files/documents/fema_nuc-detonation-planning-guide.pdf"
+    },
+    "ready": {
+      "title": "Radiation Emergencies / Nuclear Explosion",
+      "org": "Ready.gov (U.S. DHS)",
+      "year": 2024,
+      "url": "https://www.ready.gov/radiation"
+    },
+    "cdc2024": {
+      "title": "Preparing for Radiation Incidents — Nuclear Detonations",
+      "org": "CDC",
+      "year": 2024,
+      "url": "https://www.cdc.gov/radiation-emergencies/hcp/nuclear-detonations/preparing.html"
+    },
+    "glasstone": {
+      "title": "The Effects of Nuclear Weapons, 3rd ed. (Glasstone & Dolan)",
+      "org": "U.S. DoD / ERDA",
+      "year": 1977,
+      "url": "https://doi.org/10.2172/6852629"
+    },
+    "mois_video": {
+      "title": "비상시 국민행동요령 (영상)",
+      "org": "행정안전부 · 서울특별시 안전누리집 게시",
+      "year": 2026,
+      "url": "https://news.seoul.go.kr/safe/archives/516212"
+    },
+    "safetv": {
+      "title": "비상시 국민행동요령 영상 (국민안전방송)",
+      "org": "행정안전부",
+      "year": 2026,
+      "url": "https://www.safetv.go.kr/base/video/view?playlistManagementIdx=&idx=2754&searchCategory="
+    },
+    "dhs_cdp_710": {
+      "title": "AWR-923-W — The 7:10 Rule of Thumb",
+      "org": "DHS Center for Domestic Preparedness",
+      "year": 2021,
+      "url": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html"
+    },
+    "hotspot": {
+      "title": "HotSpot Health Physics Codes (v3.0 User Guide)",
+      "org": "LLNL NARAC",
+      "year": 2014,
+      "url": "https://narac.llnl.gov/hotspot"
+    },
+    "safekorea": {
+      "title": "국민재난안전포털 — 비상대비 국민행동요령",
+      "org": "행정안전부",
+      "year": 2026,
+      "url": "https://www.safekorea.go.kr/"
+    }
+  },
+  "concepts": [
+    {
+      "id": "thermal",
+      "title_ko": "열복사 위험",
+      "icon": "sun",
+      "body_ko": "폭발 순간 빛과 열이 빛의 속도로 퍼져 노출된 피부 화상, 일시적 시력 장애(섬광맹), 화재를 일으킬 수 있습니다. 직선으로 전달되므로 벽·지형 등 불투명한 물체 뒤에 있으면 차단됩니다. 그래서 '엎드리고 노출된 피부를 가리라'는 행동요령이 나옵니다.",
+      "key_points_ko": [
+        "직선으로 전달 — 가림막 뒤는 노출이 줄어듦",
+        "피부 노출을 줄이는 자세가 중요",
+        "화재가 넓게 발생할 수 있음"
+      ],
+      "refs": [
+        {
+          "src": "glasstone",
+          "locator": "Ch. VII Thermal Radiation and Its Effects"
+        },
+        {
+          "src": "ready",
+          "locator": "During — If outside: lie face down to protect exposed skin from the heat"
+        },
+        {
+          "src": "cdc2024",
+          "locator": "Moderate damage zone: fires may be widespread"
+        }
+      ]
+    },
+    {
+      "id": "blast",
+      "title_ko": "폭풍압(충격파) 위험",
+      "icon": "blast",
+      "body_ko": "충격파는 빛보다 늦게 도착합니다. 섬광을 본 뒤 몇 초~수십 초 안에 도착할 수 있습니다. 건물 붕괴, 날아오는 파편, 깨진 유리로 부상을 입을 수 있고, 피해가 가벼운 지역에서도 유리 파편 부상이 많습니다. 현장 대응에서는 관찰된 건물 피해 정도로 심각·중간·경미 피해구역을 나눕니다.",
+      "key_points_ko": [
+        "섬광 후 충격파가 시간차를 두고 도착",
+        "창문·유리에서 떨어지기",
+        "피해구역 구분은 관찰된 건물 피해 기준"
+      ],
+      "refs": [
+        {
+          "src": "fema2022",
+          "locator": "pp. 17–19 Damage zones"
+        },
+        {
+          "src": "cdc2024",
+          "locator": "Light damage zone: injuries from flying glass"
+        },
+        {
+          "src": "glasstone",
+          "locator": "Ch. III–V Air Blast"
+        }
+      ]
+    },
+    {
+      "id": "initial_radiation",
+      "title_ko": "초기 방사선 위험",
+      "icon": "warn",
+      "body_ko": "폭발 직후 약 1분 안에 나오는 감마선·중성자를 초기 방사선이라고 합니다. 폭발 지점에 가까울수록, 그리고 가려 주는 물질이 적을수록 위험이 커집니다. 경미 피해구역에서는 초기 방사선 노출이 작을 것으로 보지만, 그 지역도 낙진에는 위험할 수 있습니다.",
+      "key_points_ko": [
+        "폭발 직후 짧은 시간 동안 방출",
+        "거리와 차폐가 노출을 줄임",
+        "초기 방사선과 낙진은 별개의 위험"
+      ],
+      "refs": [
+        {
+          "src": "glasstone",
+          "locator": "Ch. VIII Initial Nuclear Radiation"
+        },
+        {
+          "src": "cdc2024",
+          "locator": "Light damage zone: initial radiation exposure should be minimal"
+        }
+      ]
+    },
+    {
+      "id": "fallout",
+      "title_ko": "낙진과 잔류 방사선",
+      "icon": "wind",
+      "body_ko": "폭발로 생긴 먼지·잔해가 방사성 물질과 섞여 구름이 식으면서 땅으로 떨어지는 것이 낙진입니다. 바람을 따라 넓은 지역을 오염시킬 수 있습니다. 낙진의 방사선은 시간이 지날수록 빠르게 약해집니다. 처음 1시간에 에너지의 절반 이상을 내놓고, 경험칙으로 시간이 7배 지나면 선량률이 약 1/10로 줄어듭니다(7:10 법칙). 미국 계획지침은 10 R/h 이상을 위험방사선구역, 0.01~10 R/h를 핫존으로 정의합니다.",
+      "key_points_ko": [
+        "바람 방향으로 퍼짐 — 위치마다 도착 시각이 다름",
+        "시간이 지나면 빠르게 감소 (7:10 경험칙)",
+        "구역 경계는 실제 측정·모델 결과로만 정함"
+      ],
+      "refs": [
+        {
+          "src": "cdc2024",
+          "locator": "Fallout definition"
+        },
+        {
+          "src": "fema2022",
+          "locator": "p. 33 'over half of its energy in the first hour'; pp. 34–35 DRZ ≥10 R/hr, HZ 0.01–10 R/hr"
+        },
+        {
+          "src": "dhs_cdp_710",
+          "locator": "7-fold time → 10-fold decrease"
+        },
+        {
+          "src": "glasstone",
+          "locator": "Ch. IX Residual Nuclear Radiation and Fallout"
+        }
+      ]
+    },
+    {
+      "id": "building_protection",
+      "title_ko": "건축물 방호성능과 피해의 관계",
+      "icon": "home",
+      "body_ko": "벽돌·콘크리트처럼 무겁고 두꺼운 구조와 지하, 그리고 큰 건물의 중앙부일수록 낙진 방사선을 더 많이 막아 줍니다. 미국 계획지침은 적절한 대피처가 방사선 선량을 10배 이상 줄인다고 설명하고, 창문이 깨진 건물도 지면 방사선을 상당히 막을 수 있다고 봅니다. 같은 건물 안에서도 위치에 따라 보호 정도가 다릅니다.",
+      "key_points_ko": [
+        "지하 > 큰 건물 중앙 > 외벽·창가",
+        "적절한 대피처는 선량을 10배 이상 감소",
+        "개별 건물의 방호성능은 평가 자료가 있을 때만 표시"
+      ],
+      "refs": [
+        {
+          "src": "fema2022",
+          "locator": "p. 39, p. 46 'reduces radiation dose by a factor of 10 or more', p. 47, p. 54"
+        },
+        {
+          "src": "ready",
+          "locator": "Safest buildings have brick or concrete walls"
+        }
+      ]
+    },
+    {
+      "id": "indoor_outdoor",
+      "title_ko": "실내 대피와 외부 노출의 차이",
+      "icon": "shield",
+      "body_ko": "밖에 있으면 열·파편·낙진에 그대로 노출됩니다. 실내, 특히 지하나 건물 중앙에 들어가면 노출이 크게 줄어듭니다. 낙진이 도착하기 전까지 보통 10분 이상의 시간이 있으므로 그 사이에 튼튼한 건물 안으로 들어가는 것이 핵심입니다(들어가기·머물기·청취하기).",
+      "key_points_ko": [
+        "낙진 도착 전 10분 이상 — 그 사이 실내로",
+        "대피는 보통 12~24시간 이상",
+        "공식 안내가 있을 때까지 이동 자제"
+      ],
+      "refs": [
+        {
+          "src": "fema2022",
+          "locator": "p. 43 Get Inside, Stay Inside, Stay Tuned; p. 54 '10 minutes or more'"
+        },
+        {
+          "src": "ready",
+          "locator": "Sheltering usually lasts at least 24 hours"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "phase": "warning",
+      "title_ko": "경보가 울리면",
+      "items_ko": [
+        "사이렌·음성방송·재난문자로 핵 경보가 발령됩니다.",
+        "가장 가까운 지하시설, 또는 화장실 등 건물 안에서 유리창이 없는 곳으로 대피합니다."
+      ],
+      "refs": [
+        "mois_video"
+      ]
+    },
+    {
+      "phase": "flash",
+      "title_ko": "섬광을 보았을 때",
+      "items_ko": [
+        "몇 초 안에 가까운 지하로 이동하거나, 폭발 반대 방향으로 엎드립니다.",
+        "눈과 귀를 막고 입은 벌리고, 배가 바닥에 닿지 않게 합니다.",
+        "밖이라면 엎드려 노출된 피부를 열과 파편으로부터 보호합니다."
+      ],
+      "refs": [
+        "mois_video",
+        "ready"
+      ]
+    },
+    {
+      "phase": "after_blast",
+      "title_ko": "충격파가 지나간 뒤",
+      "items_ko": [
+        "가장 가까운 건물 안으로 최대한 빨리 들어갑니다.",
+        "창문과 외벽에서 떨어져, 바깥과 나 사이에 벽이 최대한 많도록 위치합니다.",
+        "창문과 문을 닫습니다."
+      ],
+      "refs": [
+        "ready"
+      ]
+    },
+    {
+      "phase": "fallout",
+      "title_ko": "낙진에 대비",
+      "items_ko": [
+        "낙진 도착 전까지 보통 10분 이상 — 그 안에 튼튼한 건물(벽돌·콘크리트)이나 지하로 들어갑니다.",
+        "통제구역이라면 최대한 지하 깊은 곳에서 정부 안내방송을 들으며 기다립니다.",
+        "통제구역이 아니면 정부 안내에 따라 신속히 대피하고, 비닐 등으로 피부 노출을 줄입니다."
+      ],
+      "refs": [
+        "fema2022",
+        "ready",
+        "mois_video"
+      ]
+    },
+    {
+      "phase": "shelter",
+      "title_ko": "실내 대피 중",
+      "items_ko": [
+        "지하나 큰 건물의 중앙에서 최소 24시간 머무는 것이 기본입니다. 공식 안내가 있으면 그에 따릅니다.",
+        "바깥에 있던 덮지 않은 음식·물은 먹지 않습니다.",
+        "배터리·수동 라디오로 공식 안내를 계속 청취합니다."
+      ],
+      "refs": [
+        "ready",
+        "fema2022"
+      ]
+    },
+    {
+      "phase": "decon",
+      "title_ko": "오염 제거",
+      "items_ko": [
+        "겉옷을 벗어 비닐 등에 밀봉합니다.",
+        "따뜻한 물과 비누로 샤워합니다(물이 눈·입에 들어가지 않게). 씻을 수 없으면 젖은 천으로 닦습니다.",
+        "손 소독제는 방사성 물질을 제거하지 못합니다."
+      ],
+      "refs": [
+        "mois_video",
+        "ready"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t_s": -120,
+      "phase": "warning",
+      "label_ko": "핵 경보 발령 (교육용 가정)",
+      "refs": [
+        "mois_video"
+      ]
+    },
+    {
+      "t_s": 0,
+      "phase": "flash",
+      "label_ko": "섬광 — 즉시 엎드리기·가리기",
+      "refs": [
+        "mois_video",
+        "ready"
+      ]
+    },
+    {
+      "t_s": 8,
+      "phase": "flash",
+      "label_ko": "충격파 도착(연출) — 창문·외벽에서 떨어지기",
+      "refs": [
+        "ready",
+        "cdc2024"
+      ]
+    },
+    {
+      "t_s": 60,
+      "phase": "after_blast",
+      "label_ko": "가장 가까운 건물 안으로",
+      "refs": [
+        "ready"
+      ]
+    },
+    {
+      "t_s": 600,
+      "phase": "fallout",
+      "label_ko": "+10분 — 낙진 도착 전 대피처 확보",
+      "refs": [
+        "fema2022"
+      ]
+    },
+    {
+      "t_s": 3600,
+      "phase": "shelter",
+      "label_ko": "+1시간 — 낙진 에너지의 절반 이상이 첫 1시간에 방출",
+      "refs": [
+        "fema2022"
+      ]
+    },
+    {
+      "t_s": 25200,
+      "phase": "shelter",
+      "label_ko": "+7시간 — 7:10 경험칙: 선량률 약 1/10",
+      "refs": [
+        "dhs_cdp_710"
+      ]
+    },
+    {
+      "t_s": 86400,
+      "phase": "shelter",
+      "label_ko": "+24시간 — 공식 안내 확인 후 이동 판단",
+      "refs": [
+        "ready",
+        "fema2022"
+      ]
+    },
+    {
+      "t_s": 176400,
+      "phase": "decon",
+      "label_ko": "+49시간 — 7:10 경험칙: 선량률 약 1/100",
+      "refs": [
+        "dhs_cdp_710"
+      ]
+    }
+  ],
+  "visual_classes": {
+    "note_ko": "연출 등급은 화면에 보이는 효과의 크기만 바꿉니다. 실제 위력(kt)이나 피해 반경과는 대응되지 않습니다.",
+    "classes": [
+      {
+        "id": "S",
+        "label_ko": "연출 1단계 (작게)"
+      },
+      {
+        "id": "M",
+        "label_ko": "연출 2단계 (보통)"
+      },
+      {
+        "id": "L",
+        "label_ko": "연출 3단계 (크게)"
+      }
+    ]
+  },
+  "model_registry": [
+    {
+      "id": "hotspot",
+      "name": "HotSpot (LLNL NARAC)",
+      "status_ko": "어댑터 구현 — KML 등고선 파일 가져오기",
+      "notes_ko": "HotSpot 3.0은 TEDE·침적 등고선을 Google Earth용 KML 파일로 내보냅니다. 모델 자체의 적용 범위(근거리·단시간·단순 기상 가정, 보수적 추정)를 출처 정보에 함께 기록해야 합니다.",
+      "refs": [
+        "hotspot"
+      ]
+    },
+    {
+      "id": "geojson",
+      "name": "표준 GeoJSON (RFC 7946)",
+      "status_ko": "어댑터 구현",
+      "notes_ko": "기관 모델(예: NARAC 제공 산출물)을 GIS에서 GeoJSON으로 변환해 등록합니다. 피처 속성: label, value, unit, threshold, description.",
+      "refs": []
+    },
+    {
+      "id": "3dtiles",
+      "name": "OGC 3D Tiles 1.0/1.1",
+      "status_ko": "어댑터 구현 — tileset.json 등록",
+      "notes_ko": "건물별 방호성능 평가처럼 3D 결과는 3D Tiles로 등록합니다. 배포 서버는 https와 CORS를 허용해야 합니다.",
+      "refs": []
+    },
+    {
+      "id": "narac",
+      "name": "NARAC 운영 산출물",
+      "status_ko": "미연동",
+      "notes_ko": "정부 기관 대상 운영 서비스로, 공개 API가 확인되지 않았습니다. 기관이 산출물을 받은 경우 GeoJSON이나 KML로 변환해 등록합니다.",
+      "refs": []
+    }
+  ],
+  "links": [
+    {
+      "title_ko": "국민재난안전포털 (행정안전부)",
+      "url": "https://www.safekorea.go.kr/",
+      "kind": "official"
+    },
+    {
+      "title_ko": "비상시 국민행동요령 영상 (국민안전방송)",
+      "url": "https://www.safetv.go.kr/base/video/view?playlistManagementIdx=&idx=2754&searchCategory=",
+      "kind": "video"
+    },
+    {
+      "title_ko": "Ready.gov — Radiation Emergencies (영문)",
+      "url": "https://www.ready.gov/radiation",
+      "kind": "official"
+    },
+    {
+      "title_ko": "원자력안전위원회",
+      "url": "https://www.nssc.go.kr/",
+      "kind": "official"
+    }
+  ]
+}

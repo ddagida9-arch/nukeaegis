@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "edu-air-day",
+    "title_ko": "가상도시 · 공중폭발 · 주간",
+    "title_en": "Virtual city · air burst · day",
+    "summary_ko": "섬광과 충격파가 시간차를 두고 오는 원리, 섬광을 본 직후 해야 할 행동을 익힙니다.",
+    "settings": {
+      "location": {
+        "lat": 35.805,
+        "lon": 126.585,
+        "name": "가상도시 (실제 도시 아님)",
+        "virtual_city": true
+      },
+      "burst": "air",
+      "visual_class": "M",
+      "local_time": "11:00",
+      "lighting": "day",
+      "camera": "orbit",
+      "wind_to_deg": 90,
+      "focus": [
+        "thermal",
+        "blast"
+      ]
+    }
+  },
+  {
+    "slug": "edu-surface-night-fallout",
+    "title_ko": "가상도시 · 지표폭발 · 야간 · 낙진 교육",
+    "title_en": "Virtual city · surface burst · night · fallout",
+    "summary_ko": "지표폭발로 생기는 낙진의 개념, 낙진 도착 전 10분 안에 실내 대피처를 확보하는 방법, 시간에 따른 방사선 감소(7:10 경험칙)를 익힙니다.",
+    "settings": {
+      "location": {
+        "lat": 35.805,
+        "lon": 126.585,
+        "name": "가상도시 (실제 도시 아님)",
+        "virtual_city": true
+      },
+      "burst": "surface",
+      "visual_class": "M",
+      "local_time": "21:30",
+      "lighting": "night",
+      "camera": "orbit",
+      "wind_to_deg": 70,
+      "focus": [
+        "fallout",
+        "indoor_outdoor"
+      ]
+    }
+  },
+  {
+    "slug": "edu-ground-shelter",
+    "title_ko": "가상도시 · 지상 시점 · 실내 대피 훈련",
+    "title_en": "Virtual city · street view · sheltering",
+    "summary_ko": "거리에서 섬광을 본 뒤 엎드리고, 충격파가 지나간 뒤 가까운 건물 안으로 들어가는 과정을 지상 시점에서 따라갑니다.",
+    "settings": {
+      "location": {
+        "lat": 35.805,
+        "lon": 126.585,
+        "name": "가상도시 (실제 도시 아님)",
+        "virtual_city": true
+      },
+      "burst": "air",
+      "visual_class": "S",
+      "local_time": "15:00",
+      "lighting": "day",
+      "camera": "ground",
+      "wind_to_deg": 90,
+      "focus": [
+        "indoor_outdoor",
+        "building_protection"
+      ]
+    }
+  },
+  {
+    "slug": "edu-distant-observer",
+    "title_ko": "원거리 관측 · 섬광 목격 시 행동",
+    "title_en": "Distant observer · flash",
+    "summary_ko": "멀리서 섬광과 버섯구름이 보일 때 해야 할 행동과, 낙진이 바람을 따라 이동한다는 개념을 익힙니다.",
+    "settings": {
+      "location": {
+        "lat": 35.805,
+        "lon": 126.585,
+        "name": "가상도시 (실제 도시 아님)",
+        "virtual_city": true
+      },
+      "burst": "air",
+      "visual_class": "L",
+      "local_time": "09:30",
+      "lighting": "day",
+      "camera": "map",
+      "wind_to_deg": 45,
+      "focus": [
+        "thermal",
+        "fallout"
+      ]
+    }
+  }
+]

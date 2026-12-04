@@ -1,0 +1,32 @@
+/* WHITE AEGIS 3.0 shared components: phone tab bar + menu sheet. */
+.tabSpacer { display: none; }
+.tabBar { display: none; }
+@media (max-width: 760px) {
+  .tabSpacer { display: block; height: calc(64px + env(safe-area-inset-bottom)); }
+  .tabBar {
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--wa-border, #e2e8f0); backdrop-filter: blur(12px);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); font-family: var(--wa-font);
+  }
+  .tabBar a, .tabBar button {
+    display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 4px 0; border: 0; background: none; cursor: pointer;
+    color: var(--wa-sub, #64748b); font: 560 11.5px/1.2 var(--wa-font); text-decoration: none; border-radius: 12px;
+    transition: background-color var(--wa-dur, 180ms), color var(--wa-dur, 180ms);
+  }
+  .tabBar a[aria-current='page'], .tabBar button[aria-expanded='true'] { color: var(--wa-brand, #2563eb); background: var(--wa-active, #eff6ff); }
+}
+.sheetBack { position: fixed; inset: 0; z-index: 70; background: rgba(15, 23, 42, 0.4); display: flex; align-items: flex-end; }
+.sheet {
+  width: 100%; max-height: 82dvh; overflow-y: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 10px 16px calc(84px + env(safe-area-inset-bottom));
+  font-family: var(--wa-font); color: var(--wa-body, #334155);
+}
+.sheetHead { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 4px; position: sticky; top: -10px; background: #fff; }
+.sheetHead b { font-size: 17px; font-weight: var(--wa-w-page, 700); color: var(--wa-title, #0f172a); }
+.sheetClose { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--wa-border, #e2e8f0); background: #fff; color: var(--wa-title, #0f172a); font: 600 14px var(--wa-font); }
+.sheetCap { margin: 14px 0 6px; font-size: 12.5px; font-weight: 600; color: var(--wa-sub, #64748b); }
+.sheetList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sheetItem { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 6px 8px; border-radius: 12px; text-decoration: none; color: inherit; }
+a.sheetItem:hover { background: var(--wa-active, #eff6ff); }
+.sheetItem[aria-disabled='true'] { opacity: 0.6; }
+.sheetItem b { display: block; font-size: 15px; font-weight: var(--wa-w-card, 640); color: var(--wa-title, #0f172a); }
+.sheetItem small { display: block; font-size: 12.5px; color: var(--wa-sub, #64748b); }

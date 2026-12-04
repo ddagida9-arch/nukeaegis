@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img"><title>SAFE72 STANDARD 구성 예시 일러스트 — 실제 제품 사진 아님</title><rect width="800" height="600" fill="#EFF6FF"/><circle cx="656" cy="120" r="252" fill="#DBEAFE" opacity="0.55"/><circle cx="96" cy="570" r="228" fill="#DBEAFE" opacity="0.45"/><rect x="0" y="420" width="800" height="180" fill="#FFFFFF" opacity="0.65"/><ellipse cx="400" cy="350" rx="140" ry="14" fill="#0F1E3D" opacity="0.08"/><g transform="translate(260 70) scale(2.8)">
+    <rect x="22" y="14" width="56" height="12" rx="6" fill="none" stroke="#0F1E3D" stroke-width="5"/>
+    <rect x="14" y="22" width="72" height="74" rx="18" fill="#3B82F6"/>
+    <rect x="24" y="52" width="52" height="34" rx="9" fill="#0F1E3D" opacity="0.18"/>
+    <rect x="24" y="52" width="52" height="8" rx="4" fill="#0F1E3D" opacity="0.28"/>
+    <rect x="44" y="56" width="12" height="6" rx="2" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M30 32 h40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <rect x="8" y="46" width="8" height="30" rx="4" fill="#0F1E3D" opacity="0.35"/><rect x="84" y="46" width="8" height="30" rx="4" fill="#0F1E3D" opacity="0.35"/></g><ellipse cx="80" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(25 420) scale(1.1)">
+    <rect x="40" y="6" width="20" height="10" rx="3" fill="#2563EB"/>
+    <path d="M36 18 h28 l6 12 v60 a6 6 0 0 1 -6 6 h-28 a6 6 0 0 1 -6 -6 v-60 z" fill="#93C5FD"/>
+    <rect x="30" y="46" width="40" height="22" fill="#FFFFFF" opacity="0.85"/>
+    <path d="M44 52 q6 8 0 12" stroke="#2563EB" stroke-width="3" fill="none"/>
+    <path d="M38 30 v50" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="240" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(185 420) scale(1.1)">
+    <path d="M70 18 l12 -14" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+    <rect x="8" y="24" width="84" height="60" rx="10" fill="#0F1E3D"/>
+    <circle cx="34" cy="54" r="18" fill="#475569"/><circle cx="34" cy="54" r="12" fill="#1E293B"/>
+    <circle cx="28" cy="54" r="1.8" fill="#94A3B8"/><circle cx="34" cy="54" r="1.8" fill="#94A3B8"/><circle cx="40" cy="54" r="1.8" fill="#94A3B8"/>
+    <rect x="58" y="36" width="26" height="14" rx="3" fill="#5EEAD4"/>
+    <path d="M62 43 h18" stroke="#0D9488" stroke-width="2"/>
+    <circle cx="64" cy="66" r="5" fill="#F59E0B"/><circle cx="78" cy="66" r="5" fill="#94A3B8"/>
+    <rect x="44" y="84" width="12" height="6" fill="#0F1E3D"/></g><ellipse cx="400" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(345 420) scale(1.1)">
+    <path d="M10 40 q-6 14 6 22 M90 40 q6 14 -6 22" stroke="#94A3B8" stroke-width="4" fill="none"/>
+    <path d="M14 34 q36 -18 72 0 v22 q-36 30 -72 0 z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <path d="M50 26 v52" stroke="#CBD5E1" stroke-width="3"/>
+    <path d="M24 44 h18 M58 44 h18" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/></g><ellipse cx="560" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(505 420) scale(1.1)">
+    <path d="M14 26 l66 -8 l8 60 l-66 10 z" fill="#FCD34D"/>
+    <path d="M14 26 l66 -8 l4 30 l-66 8 z" fill="#E2E8F0" opacity="0.9"/>
+    <path d="M30 30 l40 -6 M24 58 l56 -8" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/></g><ellipse cx="720" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(665 420) scale(1.1)">
+    <rect x="34" y="12" width="32" height="14" rx="5" fill="none" stroke="#DC2626" stroke-width="5"/>
+    <rect x="8" y="22" width="84" height="66" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/>
+    <rect x="42" y="36" width="16" height="40" rx="3" fill="#DC2626"/><rect x="30" y="48" width="40" height="16" rx="3" fill="#DC2626"/></g></svg>

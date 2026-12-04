@@ -1,0 +1,10 @@
+backend/app/
+backend/tests/
+backend/migrations/
+deploy/
+dist/
+data/
+docs/*.pptx
+*.zip
+dump.rdb
+.test-build/

@@ -1,0 +1,226 @@
+/*
+  NUKE AEGIS design tokens — "borderless transparent mission control".
+  One place for the palette: every page reads these tokens (monitor, simulator, explorer, explosion, admin).
+  Layout idea: the Cesium globe is the full-screen canvas; translucent, borderless panels float over it and
+  dim + blur what is behind them so text stays readable even over bright clouds or snow.
+*/
+/* Self-hosted brand fonts (SIL OFL 1.1): Pretendard Variable (public/fonts/pretendard, loaded in app/layout.tsx) and
+   Inter Variable (latin). 윤고딕 700 시리즈는 상용 라이선스를 확보하지 못해 Pretendard로 대체했습니다(docs/WHITE_AEGIS_3_KO.md). */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/inter/inter-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ======== WHITE AEGIS 3.0 — global design tokens (docs/WHITE_AEGIS_3_KO.md) ======== */
+  --wa-bg: #ffffff;              /* 전체 배경 */
+  --wa-brand: #2563eb;           /* 메인 브랜드 */
+  --wa-brand-hover: #1d4ed8;     /* 버튼 호버 */
+  --wa-title: #0f172a;           /* 메인 제목 */
+  --wa-body: #334155;            /* 일반 본문 */
+  --wa-sub: #64748b;             /* 보조 설명 */
+  --wa-bg-subtle: #f8fafc;       /* 보조 배경 */
+  --wa-active: #eff6ff;          /* 활성 메뉴 배경 */
+  --wa-border: #e2e8f0;          /* 테두리 */
+  --wa-safe: #0d9488;            /* 대피·안전 */
+  --wa-safe-text: #0f766e;       /* 안전정보 텍스트 */
+  --wa-ai: #7c3aed;              /* AI 기술 */
+  --wa-alert: #dc2626;           /* 긴급 재난경보 */
+  --wa-warn: #b45309;            /* 주의 (AA on white) */
+  /* component metrics */
+  --wa-radius-card: 16px;
+  --wa-radius-btn: 12px;
+  --wa-radius-icon: 16px;
+  --wa-icon-lg: 72px;
+  --wa-icon-md: 48px;
+  --wa-stroke: 1.9px;
+  --wa-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
+  --wa-dur: 180ms;
+  /* typography — 윤고딕 700 시리즈 단계 → Pretendard Variable 굵기 (대체 매핑) */
+  --wa-font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --wa-font-en: 'Inter Variable', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --wa-w-slogan: 800;   /* 윤고딕 780 */
+  --wa-w-title: 760;    /* 윤고딕 770 */
+  --wa-w-page: 700;     /* 윤고딕 760 */
+  --wa-w-card: 640;     /* 윤고딕 750 — 카드 제목·버튼 */
+  --wa-w-menu: 560;     /* 윤고딕 740 — 메뉴 */
+  --wa-w-body: 430;     /* 윤고딕 730 — 본문 */
+
+  /* ---- palette used by every existing page (names kept; values mapped onto WHITE AEGIS) ---- */
+  --bg-primary: var(--wa-bg);
+  --text-primary: var(--wa-title);
+  --text-secondary: var(--wa-sub);
+  --accent-cyan: var(--wa-brand);      /* 활성 메뉴 / 브랜드 */
+  --accent-green: var(--wa-safe);      /* 안전 */
+  --accent-red: var(--wa-alert);       /* 핵위험·긴급 */
+  --accent-amber: var(--wa-warn);      /* 경고 */
+  --accent-purple: var(--wa-ai);       /* 낙진·AI */
+  --accent-mint: var(--wa-safe);
+  --accent-gold: #a16207;              /* 보고서 */
+  --accent-sky: #0369a1;               /* 기상 */
+  --accent-steel: #475569;             /* 설정 */
+  --accent-red-text: #b91c1c;
+  --accent-purple-text: #6d28d9;
+  --text-secondary-strong: #475569;
+
+  /* ---- surfaces: white panels with a hairline border (no dark glass, no neon) ---- */
+  --glass-header: rgba(255, 255, 255, 0.92);
+  --glass-sidebar: rgba(255, 255, 255, 0.94);
+  --glass-panel: rgba(255, 255, 255, 0.93);
+  --glass-filter: blur(12px) saturate(1.2);
+  --radius-panel: var(--wa-radius-card);
+  --radius-control: 10px;
+  --surface-control: #f1f5f9;
+  --surface-hover: var(--wa-active);
+  --control-outline: #7a8aa0;          /* input boundary ≥ 3:1 on white (WCAG 1.4.11) */
+  --divider: var(--wa-border);
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--wa-brand);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: var(--wa-dur);
+  --dur-panel: 200ms;
+
+  /* ---- legacy names used by the simulator / explorer / explosion pages ---- */
+  --fx-void: var(--bg-primary);
+  --fx-deep: var(--wa-bg-subtle);
+  --fx-panel: var(--glass-panel);
+  --fx-panel-2: rgba(255, 255, 255, 0.97);
+  --fx-line: var(--divider);
+  --fx-line-strong: #bfdbfe;
+  --fx-cyan: var(--accent-cyan);
+  --fx-cyan-soft: #1e40af;
+  --fx-violet: var(--accent-purple);
+  --fx-magenta: #be185d;
+  --fx-lime: var(--accent-green);
+  --fx-amber: var(--accent-amber);
+  --fx-red: var(--accent-red);
+  --fx-text: var(--text-primary);
+  --fx-mute: var(--text-secondary);
+  --fx-grad: linear-gradient(120deg, #2563eb 0%, #2563eb 100%);   /* no decorative gradients: solid brand */
+  --fx-glow: none;
+  --fx-display: var(--wa-font-en);
+  --fx-body: var(--wa-font);
+  --fx-mono: 'Inter Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+/* Glass panel. Add className "fx-hud" to any floating panel: borderless, no shadow, blurred + dimmed backdrop. */
+.fx-hud {
+  background: var(--glass-panel) !important;
+  border: 1px solid var(--wa-border) !important;
+  box-shadow: var(--wa-shadow) !important;
+  border-radius: var(--radius-panel);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* no blur support: raise opacity instead so text stays readable */
+  .fx-hud { background: rgba(255, 255, 255, 0.98) !important; }
+}
+
+/* Between globe and panels: only a soft edge vignette (no grid, scanlines or sweep). */
+.fx-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: none;   /* WHITE AEGIS: no vignette */
+}
+
+.fx-icon { filter: none; }
+
+/* Loading screen (radar sweep). */
+.fx-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--wa-bg);
+  font: 600 12px var(--fx-display);
+  letter-spacing: 0.32em;
+  color: var(--text-secondary-strong);
+  text-transform: uppercase;
+}
+.fx-radar {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 30%, rgba(37, 99, 235, 0.14) 31%, transparent 32%),
+    radial-gradient(circle, transparent 62%, rgba(37, 99, 235, 0.14) 63%, transparent 64%),
+    conic-gradient(from 0deg, rgba(37, 99, 235, 0.4), transparent 25%);
+  animation: fx-spin 1.6s linear infinite;
+}
+@keyframes fx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Keyboard focus is always visible, on every page. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-radar,
+  .fx-logo-orbit {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* the hidden attribute must always win over component display rules (loading screen, alert banner) */
+[hidden] { display: none !important; }
+
+/* ======================================================================
+   Display preferences (lib/prefs) — set on <html> by the 표시 설정 panel
+   ====================================================================== */
+/* 큰 글씨: rem-based pages scale with the root size; px-based panels (simulator, explorer, explosion) are zoomed
+   (only the HTML panels — the Cesium canvas keeps its size so map picking stays exact). */
+html[data-a11y-large] { font-size: 118.75%; }
+html[data-a11y-large] .fx-hud { zoom: 1.15; }
+
+/* 고대비: opaque panels, brighter secondary text, visible control boundaries, thick yellow focus ring */
+html[data-a11y-contrast] {
+  --glass-header: #ffffff;
+  --glass-sidebar: #ffffff;
+  --glass-panel: #ffffff;
+  --glass-filter: none;
+  --text-secondary: #1e293b;
+  --text-secondary-strong: #0f172a;
+  --divider: #475569;
+  --surface-control: #ffffff;
+  --surface-hover: #dbeafe;
+  --control-outline: #0f172a;
+  --accent-cyan: #1d4ed8;
+  --focus-ring: 0 0 0 3px #0f172a;
+}
+html[data-a11y-contrast] :where(button, [role='button']):not(:disabled) { box-shadow: inset 0 0 0 1px #0f172a; }
+html[data-a11y-contrast] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; box-shadow: 0 0 0 6px #fde047; }
+html[data-a11y-contrast] .fx-overlay { display: none; }
+html[data-a11y-contrast] a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* visually hidden, still read by screen readers */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ======== WHITE AEGIS 3.0 base typography ======== */
+body { color: var(--wa-body); font-weight: var(--wa-w-body); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+:where(h1, h2, h3, h4) { color: var(--wa-title); letter-spacing: -0.02em; word-break: keep-all; }
+:where(p, li) { word-break: keep-all; overflow-wrap: anywhere; }
+:where(button, a, input, select, textarea, summary) { transition-duration: var(--wa-dur); }
+.wa-num { font-family: var(--fx-mono); font-variant-numeric: tabular-nums; }
+/* the optional dark theme keeps its own text colours (WHITE AEGIS headings colour is for light surfaces) */
+[data-theme='dark'] :where(h1, h2, h3, h4) { color: inherit; }

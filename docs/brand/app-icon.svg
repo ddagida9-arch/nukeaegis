@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NUKE AEGIS app icon">
+ <rect width="512" height="512" rx="112" fill="#2563EB"/>
+ <g transform="translate(96 92) scale(5)"><path d="M32 4 55 12v18c0 15-9.6 25.6-23 30C18.6 55.6 9 45 9 30V12z" fill="#FFFFFF"/>
+  <path fill-rule="evenodd" d="M32 17 43.5 46h-6.2l-2.3-6.4h-6.1L26.7 46h-6.2zM30.6 34.6h2.8L32 30.4z" fill="#2563EB"/>
+  <ellipse cx="32" cy="33" rx="28" ry="9.5" fill="none" stroke="#C4B5FD" stroke-width="2.2" transform="rotate(-18 32 33)" stroke-linecap="round" stroke-dasharray="120 14"/>
+  <circle cx="56.5" cy="25" r="3.2" fill="#5EEAD4" stroke="#2563EB" stroke-width="1.4"/></g>
+</svg>

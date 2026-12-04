@@ -1,0 +1,38 @@
+/* NUKE AEGIS navigation rail — transparent items, tinted only when active, 180 ms colour transitions. */
+.rail {
+  display: flex; flex-direction: column; gap: 0.25em; min-height: 0;
+  font-family: var(--wa-font);
+}
+.rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15em; overflow-y: auto; overscroll-behavior: contain; }
+.rail li.sep { margin-top: 0.55em; padding-top: 0.55em; position: relative; }
+.rail li.sep::before { content: ''; position: absolute; top: 0; left: 0.9em; right: 0.9em; height: 1px; background: var(--divider); }
+.rail button {
+  position: relative; display: flex; align-items: center; gap: 0.75em; width: 100%; min-height: 2.9em; padding: 0.45em 0.7em;
+  background: transparent; color: var(--text-secondary); border: 0; border-radius: var(--radius-control);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.rail button:hover { background: var(--surface-hover); color: var(--text-primary); }
+.rail button.on { background: color-mix(in srgb, var(--mc) 16%, transparent); color: var(--text-primary); }
+.ico { display: grid; place-items: center; width: 1.9em; height: 1.9em; flex: none; color: var(--mc); opacity: 0.82; transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.rail button:hover .ico, .rail button.on .ico { opacity: 1; }
+.rail button.on .ico { transform: scale(1.06); }
+.txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.txt b { font-size: 0.95em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail button.on .txt b { font-weight: 700; }
+.txt small { display: flex; align-items: center; gap: 0.35em; font-size: 0.74em; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 0.55em; height: 0.55em; border-radius: 50%; flex: none; margin-left: auto; }
+.toggle {
+  margin-top: auto; display: flex; align-items: center; gap: 0.75em; padding: 0.55em 0.95em !important; min-height: 2.6em;
+  color: var(--text-secondary) !important;
+}
+/* collapsed: icon-only, the dot shows connection state; full text is in aria-label / title */
+.compact .txt { display: none; }
+.compact button { justify-content: center; padding: 0.45em 0; }
+.compact .dot { position: absolute; top: 0.6em; right: 0.75em; margin: 0; }
+.compact .toggle { justify-content: center; padding: 0.55em 0 !important; }
+.drawer .toggle { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rail button, .ico { transition: none; }
+  .rail button.on .ico { transform: none; }
+}

@@ -1,0 +1,21 @@
+// Unit checks for lib/shelters/logic.ts
+const assert = require('node:assert/strict');
+const L = require('../.test-build/sh/lib/shelters/logic.js');
+assert.deepEqual(L.toQuery({ q: '역', grade: ['A', 'B'], operating: [], underground: false, area_min: undefined, sido: '' }), { q: '역', grade: 'A,B', underground: 'false' });
+assert.equal(L.viewMode(2_000_000).cluster, 'sido');
+const g = L.viewMode(200_000);
+assert.equal(g.cluster, 'grid');
+assert.ok(g.cell_deg > 0.1 && g.cell_deg <= 0.5);
+assert.ok(L.viewMode(30_000).cell_deg >= 0.005 && L.viewMode(30_000).cell_deg < g.cell_deg);
+assert.equal(L.viewMode(10_000).cluster, 'none');
+assert.equal(L.bboxStr({ west: 127, south: 37, east: 128, north: 38 }, 0), '127.0000,37.0000,128.0000,38.0000');
+assert.equal(L.bboxStr({ west: -179.9, south: -89, east: 179.9, north: 89 }), '-180.0000,-90.0000,180.0000,90.0000');
+assert.ok(L.clusterRadius(1) < L.clusterRadius(1000) && L.clusterRadius(1e9) <= 40);
+assert.equal(L.fmtNum(null), '미확인');
+assert.equal(L.fmtNum(12000, '명'), '12,000명');
+assert.equal(L.fmtDist(950), '950 m');
+const b = L.schematicBox(1000, 2);
+assert.ok(Math.abs(b.side - Math.sqrt(500)) < 1e-9 && b.depth === 7 && b.centerZ === -3.5);
+for (const k of ['A', 'B', 'C', 'U']) assert.ok(L.GRADE_COLOR[k] && L.GRADE_SHORT[k]);
+assert.equal(L.ORIGIN_KO.unknown, '미확인');
+console.log('shelters ui: ok');

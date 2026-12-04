@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>vehicle</title><rect width="120" height="120" rx="28" fill="#EFF6FF"/><g transform="translate(20 20) scale(0.8)">
+    <path d="M10 62 l10 -24 q4 -8 12 -8 h36 q8 0 12 8 l10 24 z" fill="#2563EB"/>
+    <path d="M26 54 l6 -16 q2 -3 6 -3 h24 q4 0 6 3 l6 16 z" fill="#DBEAFE"/>
+    <rect x="6" y="58" width="88" height="20" rx="8" fill="#2563EB"/>
+    <circle cx="28" cy="80" r="10" fill="#1E293B"/><circle cx="72" cy="80" r="10" fill="#1E293B"/>
+    <circle cx="28" cy="80" r="4" fill="#94A3B8"/><circle cx="72" cy="80" r="4" fill="#94A3B8"/>
+    <rect x="10" y="62" width="10" height="6" rx="2" fill="#FCD34D"/><rect x="80" y="62" width="10" height="6" rx="2" fill="#FCD34D"/></g></svg>

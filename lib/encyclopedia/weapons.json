@@ -1,0 +1,155 @@
+{
+  "_note": "핵무기 백과사전 데이터 (최종 검증일 2026-12-02). 공개 출처로 확인한 사실만 넣습니다. 첨부 인포그래픽의 수치(무게·길이·직경·피해 반경 등)는 출처를 확인하지 못해 넣지 않았습니다. 위력은 확인되지 않으면 null + '미확인'.",
+  "items": [
+    {
+      "id": "littleboy", "ko": "리틀보이", "en": "Little Boy", "country": "미국", "countryEn": "United States",
+      "category": "warhead", "kind": "핵분열 원자폭탄 (우라늄 포신형)",
+      "img": "/img/warheads/littleboy.webp", "imgAlt": "리틀보이 외형 교육용 일러스트 — 짧고 굵은 원통형 폭탄",
+      "imgSource": "운영자 제공 교육용 일러스트 (실물 사진 아님)",
+      "summary": "1945년 8월 6일 히로시마에 투하된 원자폭탄입니다. 실전에 사용된 첫 핵무기입니다.",
+      "history": [
+        { "date": "1945-08-06", "text": "히로시마 투하 — 실전에 사용된 첫 핵무기" }
+      ],
+      "yield": { "kt": 15, "text": "약 15 kt (불확실성 ±20%)", "status": "official", "note": "로스앨러모스 연구소 보고서 LA-8819의 평가값" },
+      "reliability": "official",
+      "safety": ["섬광을 보면 즉시 몸을 낮추고 보호물 뒤로", "바로 튼튼한 건물 안쪽·지하로 들어가 머무르기", "정부 공식 안내를 계속 듣기"],
+      "sources": ["lanl8819"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "fatman", "ko": "팻맨", "en": "Fat Man", "country": "미국", "countryEn": "United States",
+      "category": "warhead", "kind": "핵분열 원자폭탄 (플루토늄 내폭형)",
+      "img": "/img/warheads/fatman.webp", "imgAlt": "팻맨 외형 교육용 일러스트 — 둥근 몸체와 상자형 꼬리날개",
+      "imgSource": "운영자 제공 교육용 일러스트 (실물 사진 아님)",
+      "summary": "1945년 8월 9일 나가사키에 투하된 원자폭탄입니다.",
+      "history": [
+        { "date": "1945-08-09", "text": "나가사키 투하" }
+      ],
+      "yield": { "kt": 21, "text": "약 21 kt (불확실성 ±10%)", "status": "official", "note": "로스앨러모스 연구소 보고서 LA-8819의 평가값" },
+      "reliability": "official",
+      "safety": ["유리창에서 멀어지기 — 깨진 유리와 날아오는 물체가 큰 위험", "외부 오염물질을 털고 씻기 (린스 없이 샴푸)", "정부 공식 안내를 계속 듣기"],
+      "sources": ["lanl8819"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "hbomb", "ko": "수소폭탄 (열핵무기)", "en": "Hydrogen Bomb (thermonuclear weapon)", "country": "여러 보유국", "countryEn": "Several states",
+      "category": "class", "kind": "무기 종류 — 핵분열 에너지로 핵융합을 일으키는 방식",
+      "img": "/img/nx/illust/hbomb.svg", "imgAlt": "수소폭탄 일반 외형 교육용 일러스트 — 특정 무기의 모양이 아님",
+      "imgSource": "NUKE AEGIS 제작 교육용 외형 일러스트 (특정 무기 아님)",
+      "summary": "특정 무기 이름이 아니라 무기의 종류입니다. 핵분열로 얻은 에너지로 가벼운 원자핵의 핵융합을 일으켜 원자폭탄보다 훨씬 큰 에너지를 낼 수 있습니다.",
+      "history": [
+        { "date": "1952-11-01", "text": "미국이 첫 수소폭탄 시험(아이비 마이크)을 함 — 시험 장치였고 실전 무기는 아님, 위력 약 10 Mt" },
+        { "date": "1961-10-30", "text": "소련 차르봄바 시험 — 역사상 가장 큰 핵폭발 (약 50 Mt)" }
+      ],
+      "yield": { "kt": null, "text": "설계마다 다름 — 하나의 대표 위력으로 말할 수 없음", "status": "na", "note": "예: 아이비 마이크 시험 약 10 Mt, 미국 B83 약 1.2 Mt (Bulletin of the Atomic Scientists)" },
+      "reliability": "research",
+      "safety": ["위력이 커도 기본 행동은 같음: 들어가기 · 머무르기 · 안내 듣기", "낙진이 멀리 퍼질 수 있으니 실내 대피 시간을 공식 안내에 맞추기"],
+      "sources": ["unTesting", "bulletinTsar"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "tsar", "ko": "차르봄바", "en": "Tsar Bomba (AN602)", "country": "소련", "countryEn": "Soviet Union",
+      "category": "warhead", "kind": "열핵폭탄 (시험용)",
+      "img": "/img/warheads/tsar.webp", "imgAlt": "차르봄바 외형 교육용 일러스트 — 길고 큰 원통형 폭탄과 꼬리날개",
+      "imgSource": "운영자 제공 교육용 일러스트 (실물 사진 아님)",
+      "summary": "1961년 10월 30일 소련이 노바야제믈랴 상공에서 시험한 열핵폭탄으로, 역사상 가장 큰 핵폭발로 기록됩니다.",
+      "history": [
+        { "date": "1961-10-30", "text": "노바야제믈랴 상공 시험" },
+        { "date": "설계", "text": "원래 설계는 약 100 Mt였으나 실험 때 약 50 Mt로 줄임" }
+      ],
+      "yield": { "kt": 50000, "text": "약 50 Mt (자료에 따라 50–58 Mt)", "status": "research", "note": "공식 범위가 공개되지 않아 자료마다 수치가 조금 다름" },
+      "reliability": "research",
+      "safety": ["거대한 위력도 '실내 대피와 낙진 피하기'라는 기본 원칙은 같음"],
+      "sources": ["britannicaTsar", "bulletinTsar"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "hwasan31", "ko": "화산-31", "en": "Hwasan-31", "country": "북한", "countryEn": "North Korea",
+      "category": "warhead", "kind": "전술핵탄두 (북한 발표)",
+      "img": "/img/warheads/hwasan31.webp", "imgAlt": "화산-31 외형 교육용 일러스트 — 작은 원뿔형 탄두",
+      "imgSource": "운영자 제공 교육용 일러스트 (실물 사진 아님)",
+      "summary": "북한이 2023년 3월 사진으로 공개한 전술핵탄두입니다. 북한은 여러 운반수단에 실을 수 있다고 주장했습니다. 위력은 공개적으로 검증되지 않았습니다.",
+      "history": [
+        { "date": "2023-03-27", "text": "김정은 위원장이 핵무기연구소를 방문해 '화산-31' 표시 탄두를 살펴봄 (북한 조선중앙통신 보도)" },
+        { "date": "2023-03-28", "text": "조선중앙통신이 사진 공개 — 탄두 약 10개가 늘어선 모습 (연합뉴스 인용 보도)" }
+      ],
+      "yield": { "kt": null, "text": "미확인 — 공개적으로 검증된 위력 없음", "status": "unverified", "note": "외부 분석 추정치가 있으나 근거가 사진뿐이라 이 사이트는 숫자를 표시하지 않습니다" },
+      "reliability": "unverified",
+      "safety": ["위력을 알 수 없어도 행동은 같음: 섬광·경보 → 즉시 실내·지하 대피", "민방위 대피시설 위치를 미리 확인"],
+      "sources": ["japanTimesHwasan", "koreaTimesHwasan"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "kn23", "ko": "KN-23 (화성-11가)", "en": "KN-23 (Hwasong-11A)", "country": "북한", "countryEn": "North Korea",
+      "category": "delivery", "kind": "미사일 운반체 — 단거리 탄도미사일(SRBM), 고체연료",
+      "img": "/img/nx/illust/kn23.svg", "imgAlt": "KN-23 외형 교육용 일러스트 — 실제 비율·구조 아님",
+      "imgSource": "NUKE AEGIS 제작 교육용 외형 일러스트",
+      "summary": "북한의 단거리 탄도미사일입니다. 'KN-23'은 미국이 붙인 명칭입니다. 핵탄두 탑재 가능성이 거론되지만, 실린 탄두의 종류와 위력은 확인되지 않았습니다.",
+      "history": [
+        { "date": "2018-02-08", "text": "열병식에서 처음 공개 (CNS 분석 기준. CSIS 자료는 2019년 2월로 적어 자료 간 차이가 있음)" },
+        { "date": "2019-05-04", "text": "원산 부근에서 첫 비행시험" }
+      ],
+      "yield": { "kt": null, "text": "해당 없음 — 운반체이므로 위력이 없음. 탑재 탄두는 미확인", "status": "na", "note": "미사일 종류만으로 탄두 위력을 정할 수 없습니다" },
+      "facts": [{ "k": "최대 사거리 (연구기관 추정)", "v": "약 690 km (CSIS)" }],
+      "reliability": "research",
+      "safety": ["미사일 경보(공습경보)가 울리면 가까운 지하시설로 즉시 대피", "대피 후 TV·라디오·재난문자로 안내 확인"],
+      "sources": ["cnsKN23", "csisKN23"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "pks1", "ko": "북극성-1", "en": "Pukguksong-1 (KN-11)", "country": "북한", "countryEn": "North Korea",
+      "category": "delivery", "kind": "미사일 운반체 — 잠수함 발사 탄도미사일(SLBM), 2단 고체연료",
+      "img": "/img/nx/illust/pks1.svg", "imgAlt": "북극성-1 외형 교육용 일러스트 — 실제 비율·구조 아님",
+      "imgSource": "NUKE AEGIS 제작 교육용 외형 일러스트",
+      "summary": "북한의 잠수함 발사 탄도미사일입니다. 미국 명칭은 KN-11입니다.",
+      "history": [
+        { "date": "2016-08-24", "text": "시험 비행 — 약 500 km를 날아 일본 방공식별구역에 들어감" },
+        { "date": "2017-04-15", "text": "열병식에서 처음 공개" }
+      ],
+      "yield": { "kt": null, "text": "해당 없음 — 운반체. 탑재 탄두는 미확인", "status": "na", "note": "" },
+      "facts": [{ "k": "사거리 (연구기관 추정)", "v": "약 1,200 km (CSIS)" }],
+      "reliability": "research",
+      "safety": ["바다에서 발사될 수 있어 경보 시간이 짧을 수 있음 — 경보 즉시 대피"],
+      "sources": ["csisKN11"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "pks3", "ko": "북극성-3", "en": "Pukguksong-3 (KN-26)", "country": "북한", "countryEn": "North Korea",
+      "category": "delivery", "kind": "미사일 운반체 — 잠수함 발사 탄도미사일(SLBM), 2단 고체연료",
+      "img": "/img/nx/illust/pks3.svg", "imgAlt": "북극성-3 외형 교육용 일러스트 — 실제 비율·구조 아님",
+      "imgSource": "NUKE AEGIS 제작 교육용 외형 일러스트",
+      "summary": "북극성-1을 이을 것으로 보이는 잠수함 발사 탄도미사일입니다. 미국 명칭은 KN-26입니다.",
+      "history": [
+        { "date": "2019-10", "text": "첫 비행시험" }
+      ],
+      "yield": { "kt": null, "text": "해당 없음 — 운반체. 탑재 탄두는 미확인", "status": "na", "note": "" },
+      "facts": [{ "k": "사거리 (연구기관 추정)", "v": "최대 약 1,900 km (SIPRI 2021)" }],
+      "reliability": "research",
+      "safety": ["경보 즉시 대피 · 대피 후 공식 안내 확인"],
+      "sources": ["sipriYB21dprk"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "pks4", "ko": "북극성-4", "en": "Pukguksong-4", "country": "북한", "countryEn": "North Korea",
+      "category": "delivery", "kind": "미사일 운반체 — 잠수함 발사 탄도미사일(SLBM, 열병식 공개)",
+      "img": "/img/nx/illust/pks4.svg", "imgAlt": "북극성-4 외형 교육용 일러스트 — 실제 비율·구조 아님",
+      "imgSource": "NUKE AEGIS 제작 교육용 외형 일러스트",
+      "summary": "2020년 10월 열병식에서 처음 공개된 잠수함 발사 탄도미사일입니다. 공개된 비행시험 기록이 없어 성능은 확인되지 않았습니다.",
+      "history": [
+        { "date": "2020-10-10", "text": "열병식에서 처음 공개 — 알려진 비행시험 없음 (SIPRI 2021)" }
+      ],
+      "yield": { "kt": null, "text": "해당 없음 — 운반체. 탑재 탄두는 미확인", "status": "na", "note": "" },
+      "facts": [{ "k": "사거리", "v": "공개자료 부족" }],
+      "reliability": "estimate",
+      "safety": ["경보 즉시 대피 · 대피 후 공식 안내 확인"],
+      "sources": ["n38Oct2020", "sipriYB21dprk"], "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "pks5", "ko": "북극성-5", "en": "Pukguksong-5", "country": "북한", "countryEn": "North Korea",
+      "category": "delivery", "kind": "미사일 운반체 — 잠수함 발사 탄도미사일(SLBM, 열병식 공개)",
+      "img": "/img/nx/illust/pks5.svg", "imgAlt": "북극성-5 외형 교육용 일러스트 — 실제 비율·구조 아님",
+      "imgSource": "NUKE AEGIS 제작 교육용 외형 일러스트",
+      "summary": "2021년 1월 야간 열병식에서 '북극성-5ㅅ'이라는 표시로 공개된 잠수함 발사 탄도미사일입니다. 공개된 비행시험 기록을 확인하지 못했습니다.",
+      "history": [
+        { "date": "2021-01", "text": "야간 열병식에서 처음 공개" }
+      ],
+      "yield": { "kt": null, "text": "해당 없음 — 운반체. 탑재 탄두는 미확인", "status": "na", "note": "" },
+      "facts": [{ "k": "사거리", "v": "공개자료 부족" }],
+      "reliability": "unverified",
+      "safety": ["경보 즉시 대피 · 대피 후 공식 안내 확인"],
+      "sources": ["csisParade2021"], "lastVerified": "2026-12-02"
+    }
+  ]
+}

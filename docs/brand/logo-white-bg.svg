@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" role="img" aria-label="NUKE AEGIS">
+ <rect width="360" height="80" fill="#FFFFFF"/>
+ <g transform="translate(8 8)"><path d="M32 4 55 12v18c0 15-9.6 25.6-23 30C18.6 55.6 9 45 9 30V12z" fill="#2563EB"/>
+  <path fill-rule="evenodd" d="M32 17 43.5 46h-6.2l-2.3-6.4h-6.1L26.7 46h-6.2zM30.6 34.6h2.8L32 30.4z" fill="#FFFFFF"/>
+  <ellipse cx="32" cy="33" rx="28" ry="9.5" fill="none" stroke="#7C3AED" stroke-width="2.2" transform="rotate(-18 32 33)" stroke-linecap="round" stroke-dasharray="120 14"/>
+  <circle cx="56.5" cy="25" r="3.2" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.4"/></g>
+ <text x="84" y="44" font-family="Pretendard Variable, Pretendard, Inter, 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="800" fill="#0F172A" letter-spacing="-0.5">NUKE AEGIS</text>
+ <text x="85" y="64" font-family="Pretendard Variable, Pretendard, Inter, 'Apple SD Gothic Neo', sans-serif" font-size="12.5" font-weight="600" fill="#2563EB">Analyze Threats. Protect Lives.</text>
+</svg>

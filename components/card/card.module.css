@@ -1,0 +1,33 @@
+/* 내 비상 카드 — white card, high contrast, prints on one A4 page (or folds to wallet size) */
+.card { background: #ffffff; color: #0f172a; border: 2px solid #1d4ed8; border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px;
+  max-width: 760px; width: 100%; box-sizing: border-box; font-family: var(--wa-font); color-scheme: light; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; }
+.head b { font-size: 1.15rem; color: #1d4ed8; }
+.head span { font-size: 0.85rem; color: #475569; }
+.sec { display: grid; gap: 6px; }
+.sec h2 { margin: 6px 0 0; font-size: 1.02rem; display: flex; align-items: center; gap: 6px; color: #0f172a; }
+.sec h2 svg { color: #1d4ed8; flex: none; }
+.list { margin: 0; padding-left: 1.4rem; display: grid; gap: 6px; }
+.list li { position: relative; padding-right: 48px; }
+.list li b { display: block; }
+.list li span { display: block; color: #334155; font-size: 0.93rem; }
+.list li small { display: block; color: #475569; font-size: 0.82rem; }
+.list2 { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+.tel { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.steps { margin: 0; padding-left: 1.4rem; display: grid; gap: 5px; font-size: 0.95rem; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; }
+.kv dt { color: #475569; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.small { margin: 0; font-size: 0.8rem; color: #475569; }
+.empty { margin: 0; color: #475569; font-size: 0.93rem; }
+.empty a { color: #1d4ed8; }
+.x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: #64748b; cursor: pointer; }
+.x:hover { background: #f1f5f9; color: #b91c1c; }
+.nums { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+.nums a { display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 10px; background: #fef2f2; color: #991b1b; text-decoration: none; font-size: 0.92rem; }
+.nums a b { font-size: 1.25rem; }
+@media print {
+  .card { border: 2px solid #000; max-width: none; break-inside: avoid; font-size: 11pt; }
+  .head b, .sec h2 svg { color: #000; }
+  .nums a { background: none; border: 1px solid #000; color: #000; }
+}

@@ -1,0 +1,24 @@
+// Lite-mode parsers must match the backend adapters (same fixtures as backend/tests).
+const fs = require('fs');
+const path = require('path');
+const P = require('../.test-build/lite/lib/monitor/lite/parse.js');
+const R = require('../.test-build/lite/lib/monitor/lite/risk.js');
+const fx = (n) => JSON.parse(fs.readFileSync(path.join(__dirname, '../backend/tests/fixtures', n), 'utf8'));
+let pass = 0, fail = 0;
+const ok = (c, m) => { c ? pass++ : fail++; console.log(c ? '  ✓' : '  ✗', m); };
+const now = new Date().toISOString();
+const u = P.usgs(fx('usgs.json'), now);
+ok(u.events.length === 2 && u.rejected === 1, 'USGS: 2 parsed, 1 rejected');
+ok(u.events[0].risk_level === 4 && u.events[0].verification === 'verified' && u.events[1].verification === 'in_review', 'USGS grades & verification match backend');
+const g = P.gdacs(fx('gdacs.json'), now, { TWN: 'TW', JPN: 'JP', KOR: 'KR' });
+ok(g.events.map((e) => e.category).join() === 'earthquake,tropical_cyclone' && g.events[1].risk_level === 5 && g.events[1].country_iso2 === 'JP', 'GDACS parse matches backend');
+ok(g.events[1].occurred_at === '2026-10-25T00:00:00.000Z', 'GDACS naive dates are UTC');
+const all = [...u.events, ...g.events];
+P.linkDuplicates(all);
+ok(all.find((e) => e.title === 'Earthquake in Taiwan').duplicate_of === 'usgs_eq:us7000abcd', 'cross-source earthquake dedupe');
+ok(R.earthquake(7.6, null, false)[0] === 5 && R.gdacs('Green', null, 'FL')[0] === 2, 'risk grading parity');
+const w = P.openMeteo([[37.5, 127], [35, 129]], [{ current: { time: '2026-10-28T06:00', temperature_2m: 10, wind_direction_10m: 360, wind_speed_10m: 3 } }, { current: { time: '2026-10-28T06:00', temperature_2m: 12 } }]);
+ok(w.length === 2 && w[0].wind_dir_deg === 0 && w[0].valid_at === '2026-10-28T06:00:00.000Z' && w[0].kind === 'model_current', 'Open-Meteo multi-location parse');
+ok(P.grid(15).length === 240, 'grid 15° = 240 points');
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

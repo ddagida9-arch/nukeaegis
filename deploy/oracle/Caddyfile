@@ -1,0 +1,38 @@
+# NUKE AEGIS helper server — automatic HTTPS (Let's Encrypt) for API_DOMAIN.
+# /api/* → FastAPI. Everything else → the optional Next.js server (profile "monitor"), or 404 when it is not running.
+{
+	# no admin endpoint on the network
+	admin off
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+	# user coordinates can appear in these query strings → not logged
+	@private path /api/shelters* /api/evacuation* /api/monitor/shelters* /api/monitor/evacuation*
+	log_skip @private
+	# request body limit (keep in step with the backend upload limits)
+	request_body {
+		max_size 32MB
+	}
+	handle /api/* {
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+	handle {
+		reverse_proxy web:3000 {
+			fail_duration 10s
+		}
+	}
+	log {
+		output stdout
+		format json
+	}
+}

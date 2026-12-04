@@ -1,0 +1,16 @@
+{
+  "_note": "SIPRI Yearbook 2026 표 8A.1 (2026년 1월 기준 추정치). 합계 12,187 = 각국 합과 일치함을 확인. 모든 수치는 연구기관 추정이며 각국 정부 공식 발표가 아닙니다. 매년 6월 SIPRI 연감이 나오면 이 파일만 고치면 됩니다.",
+  "asOf": "2026-01", "published": "2026-06-08", "lastVerified": "2026-12-02",
+  "total": { "inventory": 12187, "stockpile": 9745, "deployed": 4012 },
+  "countries": [
+    { "code": "US", "flag": "🇺🇸", "ko": "미국", "en": "United States", "firstTest": "1945", "deployed": 1770, "stockpile": 3700, "inventory": 5042, "npt": "NPT 핵무기국", "note": "" },
+    { "code": "RU", "flag": "🇷🇺", "ko": "러시아", "en": "Russia", "firstTest": "1949", "deployed": 1796, "stockpile": 4400, "inventory": 5420, "npt": "NPT 핵무기국", "note": "미·러 신전략무기감축조약(New START)은 2026년 2월 만료" },
+    { "code": "GB", "flag": "🇬🇧", "ko": "영국", "en": "United Kingdom", "firstTest": "1952", "deployed": 120, "stockpile": 225, "inventory": 225, "npt": "NPT 핵무기국", "note": "핵전력은 잠수함 발사 미사일만 운용" },
+    { "code": "FR", "flag": "🇫🇷", "ko": "프랑스", "en": "France", "firstTest": "1960", "deployed": 280, "stockpile": 290, "inventory": 370, "npt": "NPT 핵무기국", "note": "" },
+    { "code": "CN", "flag": "🇨🇳", "ko": "중국", "en": "China", "firstTest": "1964", "deployed": 34, "stockpile": 620, "inventory": 620, "npt": "NPT 핵무기국", "note": "SIPRI는 가장 빠르게 늘고 있다고 평가" },
+    { "code": "IN", "flag": "🇮🇳", "ko": "인도", "en": "India", "firstTest": "1974", "deployed": 12, "stockpile": 190, "inventory": 190, "npt": "NPT 가입한 적 없음", "note": "SIPRI가 처음으로 배치 탄두(12)를 추정" },
+    { "code": "PK", "flag": "🇵🇰", "ko": "파키스탄", "en": "Pakistan", "firstTest": "1998", "deployed": null, "stockpile": 170, "inventory": 170, "npt": "NPT 가입한 적 없음", "note": "" },
+    { "code": "KP", "flag": "🇰🇵", "ko": "북한", "en": "North Korea", "firstTest": "2006", "deployed": null, "stockpile": 60, "inventory": 60, "npt": "2003년 NPT 탈퇴 선언", "note": "핵물질은 탄두 최대 약 90개 분량일 수 있으나 실제 조립은 약 60개로 추정 — 불확실성이 매우 큼" },
+    { "code": "IL", "flag": "🇮🇱", "ko": "이스라엘", "en": "Israel", "firstTest": "공개된 시험 없음", "deployed": null, "stockpile": 90, "inventory": 90, "npt": "NPT 가입한 적 없음", "note": "핵 보유를 공식 인정하지도 부인하지도 않음 (핵 모호성 정책)" }
+  ]
+}

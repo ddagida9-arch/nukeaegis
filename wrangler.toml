@@ -1,0 +1,9 @@
+# Cloudflare Pages project for the NUKE AEGIS static edition (public site).
+# Build: npm ci && npm run build:static   → output dist/static/public_html (also writes _headers / _redirects)
+# Deploy: GitHub Actions (.github/workflows/deploy-cloudflare-pages.yml) with `wrangler pages deploy`, or connect the
+# repository in the Cloudflare dashboard (Pages → Create → Connect to Git) with the same build command and output dir.
+# Free plan limits are checked at the end of every static build (scripts/cloudflare-pages.mjs).
+name = "nuke-aegis"
+pages_build_output_dir = "dist/static/public_html"
+compatibility_date = "2026-11-01"
+# No Pages Functions are used: every request is a static file from the CDN (no Worker invocations, no Functions quota).

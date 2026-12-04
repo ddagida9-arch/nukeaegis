@@ -1,0 +1,30 @@
+# NUKE AEGIS 2.0 — update the Oracle Always Free helper server over SSH (builds natively on ARM64 there).
+# Manual only (workflow_dispatch) so a push can never restart the database unexpectedly.
+# Secrets: ORACLE_HOST, ORACLE_USER, ORACLE_SSH_KEY (private key of a deploy user allowed to run docker),
+#          ORACLE_APP_DIR (e.g. /home/ubuntu/nuke-aegis — a git clone of this repository with its .env)
+# Not run from the environment this file was written in — check the first run in the Actions tab.
+name: deploy-oracle
+on:
+  workflow_dispatch:
+    inputs:
+      profile: { description: 'compose profile ("" = API only, "monitor" = + 통합 상황실)', default: '', required: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Backup, pull, rebuild, health check
+        uses: appleboy/ssh-action@v1.2.0
+        env: { PROFILE: '${{ inputs.profile }}' }
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ${{ secrets.ORACLE_USER }}
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          envs: PROFILE
+          script: |
+            set -euo pipefail
+            cd "${{ secrets.ORACLE_APP_DIR }}"
+            deploy/oracle/backup.sh || echo "backup skipped (first deploy?)"
+            git fetch --depth 1 origin main && git reset --hard origin/main
+            if [ -n "$PROFILE" ]; then deploy/oracle/aegis.sh --profile "$PROFILE" up -d --build; else deploy/oracle/aegis.sh up -d --build; fi
+            for i in $(seq 1 30); do deploy/oracle/aegis.sh exec -T api python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=4)" && exit 0; sleep 10; done
+            echo "health check failed — roll back: git reset --hard HEAD@{1} && deploy/oracle/aegis.sh up -d --build"; exit 1

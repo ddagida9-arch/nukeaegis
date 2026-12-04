@@ -1,0 +1,132 @@
+{
+  "name": "WHITE AEGIS 3.0",
+  "version": "5.2.0",
+  "source": "app/theme.css (--wa-*)",
+  "color": {
+    "bg": "#FFFFFF",
+    "brand": "#2563EB",
+    "brandHover": "#1D4ED8",
+    "title": "#0F172A",
+    "body": "#334155",
+    "sub": "#64748B",
+    "bgSubtle": "#F8FAFC",
+    "active": "#EFF6FF",
+    "border": "#E2E8F0",
+    "safe": "#0D9488",
+    "safeText": "#0F766E",
+    "ai": "#7C3AED",
+    "alert": "#DC2626",
+    "warn": "#B45309"
+  },
+  "radius": {
+    "card": 16,
+    "button": 12,
+    "icon": 16,
+    "iconTileLarge": 18,
+    "iconTileMedium": 14
+  },
+  "size": {
+    "iconTileMain": 72,
+    "iconTile": 48,
+    "iconTileSmall": 36,
+    "touchTargetMin": 44,
+    "buttonHeight": 48
+  },
+  "stroke": 1.9,
+  "motionMs": 180,
+  "font": {
+    "ko": "Pretendard Variable (윤고딕 700 미보유 → 대체)",
+    "en": "Inter Variable",
+    "numbers": "Inter Variable (tabular-nums)",
+    "weightMap": {
+      "윤고딕 780 슬로건": 800,
+      "윤고딕 770 메인 제목": 760,
+      "윤고딕 760 페이지 제목": 700,
+      "윤고딕 750 카드 제목·버튼": 640,
+      "윤고딕 740 메뉴": 560,
+      "윤고딕 730 본문": 430
+    }
+  },
+  "icons": {
+    "colors": {
+      "dashboard": {
+        "fg": "#2563EB",
+        "bg": "#EFF6FF"
+      },
+      "earth": {
+        "fg": "#2563EB",
+        "bg": "#EFF6FF"
+      },
+      "radiation": {
+        "fg": "#7C3AED",
+        "bg": "#F3E8FF"
+      },
+      "cloudSun": {
+        "fg": "#0369A1",
+        "bg": "#E0F2FE"
+      },
+      "shieldCheck": {
+        "fg": "#0F766E",
+        "bg": "#CCFBF1"
+      },
+      "backpack": {
+        "fg": "#4D7C0F",
+        "bg": "#ECFCCB"
+      },
+      "route": {
+        "fg": "#2563EB",
+        "bg": "#EFF6FF"
+      },
+      "bookOpen": {
+        "fg": "#4338CA",
+        "bg": "#E0E7FF"
+      },
+      "newspaper": {
+        "fg": "#475569",
+        "bg": "#F1F5F9"
+      },
+      "fileChart": {
+        "fg": "#7C3AED",
+        "bg": "#F3E8FF"
+      },
+      "heartHandshake": {
+        "fg": "#BE185D",
+        "bg": "#FCE7F3"
+      },
+      "settings": {
+        "fg": "#475569",
+        "bg": "#F1F5F9"
+      },
+      "missile": {
+        "fg": "#4338CA",
+        "bg": "#E0E7FF"
+      },
+      "bell": {
+        "fg": "#DC2626",
+        "bg": "#FEF2F2"
+      },
+      "flame": {
+        "fg": "#B45309",
+        "bg": "#FFFBEB"
+      },
+      "alert": {
+        "fg": "#DC2626",
+        "bg": "#FEF2F2"
+      }
+    },
+    "menu": {
+      "01": "bookOpen",
+      "02": "missile",
+      "03": "cloudSun",
+      "04": "shieldCheck",
+      "05": "alert",
+      "06": "backpack",
+      "07": "bell",
+      "08": "radiation",
+      "09": "fileChart",
+      "10": "dashboard",
+      "11": "settings",
+      "12": "settings"
+    }
+  }
+}

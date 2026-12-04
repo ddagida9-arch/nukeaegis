@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rfcOpenApi><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+<body><data><list>
+<item><civilDefenseArea>1203</civilDefenseArea><civilDefenseNm>전주시청 지하주차장</civilDefenseNm><civilDefenseType>공공용시설</civilDefenseType><dataSid>101</dataSid><facilityManagement>전주시</facilityManagement><normalTime>주차장</normalTime><oldAdd>전북 전주시 완산구 서노송동 568</oldAdd><openStatus>개방</openStatus><posY>127.148</posY><posX>35.8242</posX><regDate>20260101</regDate><roadAdd>전북특별자치도 전주시 완산구 노송광장로 10</roadAdd><tel>063-000-0000</tel><totalPersonnel>1458</totalPersonnel></item>
+</list></data><numOfRows>100</numOfRows><pageNo>1</pageNo><totalCount>1</totalCount></body></rfcOpenApi>

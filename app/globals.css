@@ -1,0 +1,9 @@
+/* Standalone app only. When integrating into an existing site, do NOT copy this file;
+   the explorer's own styles are scoped in components/global-earth/GlobeExplorer.module.css. */
+html,
+body {
+  margin: 0;
+  background: var(--fx-void, #ffffff);
+  color: var(--wa-body, #334155);
+  font-family: var(--fx-body);
+}

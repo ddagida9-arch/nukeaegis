@@ -1,0 +1,98 @@
+# NUKE AEGIS Defense & Disaster Intelligence Platform — full stack
+#   cp .env.example .env   (fill in secrets)
+#   docker compose up -d --build
+# → https://<host>/ (nginx) · API docs at /api/docs
+services:
+  db:
+    build: ./deploy/db          # postgis/postgis:16-3.4 + pgRouting
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kgdi
+      POSTGRES_USER: kgdi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kgdi -d kgdi"]
+      interval: 10s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://kgdi:${POSTGRES_PASSWORD}@db:5432/kgdi
+      REDIS_URL: redis://redis:6379/0
+      WEATHER_DATA_DIR: /data/weather
+      DISPERSION_DATA_DIR: /data/dispersion
+      SHELTER_FILES_DIR: /data/shelters
+    volumes: [wxdata:/data/weather, dispdata:/data/dispersion, shelterdata:/data/shelters, reportdata:/data/reports]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://kgdi:${POSTGRES_PASSWORD}@db:5432/kgdi
+      REDIS_URL: redis://redis:6379/0
+      WEATHER_DATA_DIR: /data/weather
+      DISPERSION_DATA_DIR: /data/dispersion
+      SHELTER_FILES_DIR: /data/shelters
+    volumes: [wxdata:/data/weather, dispdata:/data/dispersion, shelterdata:/data/shelters, reportdata:/data/reports]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    # healthy while the collection loop writes its heartbeat (Redis key worker:heartbeat, TTL 300 s)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sys,redis; sys.exit(0 if redis.from_url(os.environ['REDIS_URL']).exists('worker:heartbeat') else 1)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        NEXT_PUBLIC_CESIUM_ION_TOKEN: ${NEXT_PUBLIC_CESIUM_ION_TOKEN:-}
+        NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${NEXT_PUBLIC_GOOGLE_MAPS_API_KEY:-}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MONITOR_API_URL: http://api:8000
+      POP_DATA_DIR: /app/data/pop
+    # map keys editable without a rebuild (restart web after editing); population grid tiles (docs/POPULATION_KO.md)
+    volumes: ["./public/aegis-config.js:/app/public/aegis-config.js:ro", "popdata:/app/data/pop"]
+    depends_on: [api]
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on: [web, api]
+
+volumes:
+  dbdata:
+  redisdata:
+  wxdata:   # ECMWF fields (npz) shared by api + worker
+  dispdata: # dispersion model files (original + frames) shared by api + worker
+  shelterdata: # shelter documents (private) and re-encoded photos
+  reportdata: # reports generated on schedule (kept REPORT_KEEP_DAYS days)
+  popdata: # population grid tiles for the simulator (scripts/pop/build_pop_tiles.py)

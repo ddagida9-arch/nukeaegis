@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>FORMAT TEST — contour export layout (not a model result)</name>
+    <Placemark>
+      <name>Contour 1 (test)</name>
+      <description><![CDATA[<b>test</b> contour]]></description>
+      <ExtendedData><Data name="threshold"><value>T1</value></Data></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        126.56,35.79,0 126.61,35.79,0 126.61,35.82,0 126.56,35.82,0 126.56,35.79,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Contour 2 (test)</name>
+      <MultiGeometry>
+        <LineString><coordinates>126.5,35.8 126.6,35.81</coordinates></LineString>
+        <Point><coordinates>126.585,35.805</coordinates></Point>
+      </MultiGeometry>
+    </Placemark>
+  </Document>
+</kml>

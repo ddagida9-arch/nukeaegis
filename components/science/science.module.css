@@ -1,0 +1,55 @@
+/* 미사일 과학정보 — same palette as the safety map (app/theme.css tokens) */
+.page { min-height: 100dvh; background: var(--bg-primary, #ffffff); color: var(--wa-body, #334155); font-family: var(--wa-font); }
+.top { position: sticky; top: 0; z-index: 10; display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid rgba(37, 99, 235, 0.16); }
+.top h1 { flex: 1; margin: 0; font-size: 18px; }
+.top h1 small { font-size: 12px; color: var(--text-secondary, #475569); font-weight: 400; margin-left: 6px; }
+.back { display: inline-flex; gap: 4px; align-items: center; color: #1d4ed8; text-decoration: none; font-size: 14px; }
+.main { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; display: grid; gap: 18px; }
+.notice { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 10px; background: #eff6ff; border-left: 4px solid #2563eb; font-size: 14px; line-height: 1.6; }
+.sec { scroll-margin-top: 70px; padding: 16px; border-radius: 16px; background: #ffffff; border: 1px solid #e2e8f0; display: grid; gap: 10px; line-height: 1.7; }
+.sec h2 { margin: 0; font-size: 17px; }
+.sec p { margin: 0; }
+.fine { font-size: 13px; color: var(--text-secondary, #475569); }
+.cite { display: block; font-size: 12px; color: var(--text-secondary, #475569); }
+.cite a { color: #1d4ed8; }
+.classBar { display: flex; gap: 4px; flex-wrap: wrap; }
+.classBar > div { flex-basis: 140px; display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+.classBar small { color: var(--text-secondary, #475569); }
+.cepWrap { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 16px; align-items: start; }
+.board { width: 100%; height: auto; }
+.boardBg { fill: #ffffff; }
+.grid { stroke: rgba(37, 99, 235, 0.15); stroke-width: 1; }
+.ptIn { fill: rgba(13, 148, 136, 0.14); }
+.ptOut { fill: rgba(217, 119, 6, 0.14); opacity: 0.8; }
+.cepCircle { fill: none; stroke: #d97706; stroke-width: 2; }
+.cepCircle2 { fill: none; stroke: #d97706; stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.aim { stroke: #2563eb; stroke-width: 2; }
+.biasDot { fill: rgba(220, 38, 38, 0.14); }
+.ctrls { display: grid; gap: 10px; }
+.ctrls label, .relGrid label { display: grid; gap: 4px; font-size: 14px; }
+.ctrls input[type='range'], .relGrid input[type='range'] { width: 100%; accent-color: #2563eb; }
+.btn { justify-self: start; display: inline-flex; gap: 6px; align-items: center; min-height: 38px; padding: 0 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; color: #0f172a; min-height: 44px; font-family: inherit; font-size: 14px; cursor: pointer; }
+.btn:focus-visible, .back:focus-visible, .ctrls input:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.stats { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px; }
+.stats div { padding: 8px 10px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; }
+.stats dt { font-size: 12px; color: var(--text-secondary, #475569); }
+.stats dd { margin: 2px 0 0; font: 600 18px var(--fx-mono); }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid rgba(37, 99, 235, 0.15); }
+.table th:first-child, .table td:first-child { text-align: left; }
+.relGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.logBar { display: grid; gap: 8px; }
+.logRow { display: grid; grid-template-columns: minmax(180px, 240px) 1fr auto; gap: 8px; align-items: center; font-size: 13.5px; }
+.logTrack { height: 12px; border-radius: 6px; background: #eff6ff; overflow: hidden; }
+.logFill { display: block; height: 100%; background: linear-gradient(90deg, #d97706, #dc2626); }
+.logRow small { color: var(--text-secondary, #475569); font-size: 11.5px; }
+.history { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.history li { display: grid; grid-template-columns: 70px 1fr; gap: 8px; }
+.history b { font-family: var(--fx-mono); color: #1d4ed8; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.foot { padding: 14px; text-align: center; font-size: 12px; color: var(--text-secondary, #475569); }
+@media (max-width: 720px) {
+  .cepWrap { grid-template-columns: 1fr; }
+  .logRow { grid-template-columns: 1fr; }
+}
+:global(html[data-a11y-large]) .page { font-size: 18px; }

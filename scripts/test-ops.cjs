@@ -1,0 +1,28 @@
+// Unit checks for lib/ops/logic.ts
+const assert = require('node:assert/strict');
+const L = require('../.test-build/ops/lib/ops/logic.js');
+assert.deepEqual(L.parseCoord('37.5665, 126.978'), { lat: 37.5665, lon: 126.978 });
+assert.deepEqual(L.parseCoord('37.5665 126.978'), { lat: 37.5665, lon: 126.978 });
+assert.deepEqual(L.parseCoord('N37.5 E127'), { lat: 37.5, lon: 127 });
+assert.deepEqual(L.parseCoord('33.9 S, 151.2 E'), { lat: -33.9, lon: 151.2 });
+const d = L.parseCoord(`37°33'59"N 126°58'41"E`);
+assert.ok(Math.abs(d.lat - 37.5664) < 1e-3 && Math.abs(d.lon - 126.978) < 1e-3);
+assert.equal(L.parseCoord('127, 37.5') && L.parseCoord('127, 37.5').lat > 90, null);
+assert.equal(L.parseCoord('서울'), null);
+assert.equal(L.parseCoord('200, 10'), null);
+assert.equal(L.isModule('weather'), true);
+assert.equal(L.isModule('x'), false);
+assert.equal(L.MODULES.length, 6);
+for (const l of L.LAYERS) assert.ok(L.KIND_KO[l.kind] && L.MODULES.some((m) => m.key === l.module));
+assert.ok(L.LAYERS.some((l) => l.kind === 'observed') && L.LAYERS.some((l) => l.kind === 'forecast') && L.LAYERS.some((l) => l.kind === 'model') && L.LAYERS.some((l) => l.kind === 'visual'));
+assert.equal(Object.keys(L.defaultLayers()).length, L.LAYERS.length);
+assert.equal(L.isDisconnected('connected'), false);
+assert.equal(L.isDisconnected('no_data'), true);
+assert.equal(L.isDisconnected('pending'), true);
+const now = Date.parse('2026-10-29T12:00:00Z');
+assert.deepEqual(L.freshness('2026-10-29T11:30:00Z', now, 60), { label: '30분 전', stale: false });
+assert.equal(L.freshness('2026-10-29T09:00:00Z', now, 60).stale, true);
+assert.equal(L.freshness(null, now).label, '자료 없음');
+assert.equal(L.backoffMs(0), 5000);
+assert.equal(L.backoffMs(10), 300000);
+console.log('ops ui: ok');

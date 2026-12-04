@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>TEST-RAD-0001</identifier><sender>test@authority.example</sender><sent>2026-10-29T03:00:00+09:00</sent>
+  <status>Actual</status><msgType>Alert</msgType><scope>Public</scope>
+  <info><language>ko-KR</language><event>방사선 비상 (시험 픽스처)</event><urgency>Immediate</urgency><severity>Severe</severity><certainty>Likely</certainty>
+    <senderName>시험 발령기관</senderName><headline>[픽스처] 방사선 비상 경보</headline><description>형식 시험용 CAP 문서</description>
+    <instruction>실내로 대피하고 안내 방송을 들으십시오.</instruction><web>https://authority.example/notice/1</web><expires>2099-01-01T00:00:00+09:00</expires>
+    <area><areaDesc>시험 구역</areaDesc><polygon>35.0,129.0 35.0,129.5 35.5,129.5 35.5,129.0 35.0,129.0</polygon></area></info>
+</alert>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>TEST-EX-0002</identifier><sender>test@authority.example</sender><sent>2026-10-29T03:00:00+09:00</sent>
+  <status>Exercise</status><msgType>Alert</msgType><scope>Public</scope>
+  <info><event>방사선 훈련</event><severity>Minor</severity><headline>훈련 메시지</headline></info>
+</alert>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>TEST-WX-0003</identifier><sender>test@authority.example</sender><sent>2026-10-29T03:00:00+09:00</sent>
+  <status>Actual</status><msgType>Alert</msgType><scope>Public</scope>
+  <info><event>강풍 주의보</event><severity>Moderate</severity><headline>강풍</headline></info>
+</alert>
+</feed>

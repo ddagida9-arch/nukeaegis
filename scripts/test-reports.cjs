@@ -1,0 +1,22 @@
+// Unit checks for lib/reports/logic.ts
+const assert = require('node:assert/strict');
+const L = require('../.test-build/rpt/lib/reports/logic.js');
+const cd = `attachment; filename="nuke-aegis-report-RPT-1.pdf"; filename*=UTF-8''${encodeURIComponent('핵재난_시나리오_보고서_RPT-1.pdf')}`;
+assert.equal(L.filenameFrom(cd, 'x.pdf'), '핵재난_시나리오_보고서_RPT-1.pdf');
+assert.equal(L.filenameFrom('attachment; filename="a.docx"', 'x'), 'a.docx');
+assert.equal(L.filenameFrom(null, 'fallback.pdf'), 'fallback.pdf');
+assert.equal(L.filenameFrom(cd, 'x.pdf', true), 'nuke-aegis-report-RPT-1.pdf');
+assert.equal(L.filenameFrom(`attachment; filename*=UTF-8''${encodeURIComponent('한글.pdf')}`, 'fb.pdf', true), 'fb.pdf');
+assert.match(L.errorMessage(401, null, null), /로그인/);
+assert.match(L.errorMessage(429, null, '600'), /10분/);
+assert.match(L.errorMessage(503, null, null), /전체 백엔드/);
+assert.match(L.errorMessage(0, null, null), /연결/);
+assert.equal(L.errorMessage(500, '오류 번호 RPT-1', null), '오류 번호 RPT-1');
+assert.match(L.simulationId('edu-air-day', 1700000000000), /^sim-edu-air-day-[0-9a-z]+$/);
+assert.deepEqual(L.fit(4000, 2000, 2000), { w: 2000, h: 1000, s: 0.5 });
+assert.deepEqual(L.fit(800, 600, 2000), { w: 800, h: 600, s: 1 });
+assert.equal(L.fit(1000, 3000, 2000, 1500).h, 1500);
+assert.equal(L.dataUrlBytes('data:image/png;base64,AAAA'), 3);
+assert.equal(L.fmtBytes(2 * 1048576), '2.0 MB');
+assert.equal(L.CHAPTERS.length, 6);
+console.log('reports ui: ok');

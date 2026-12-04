@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img"><title>SAFE72 VEHICLE 구성 예시 일러스트 — 실제 제품 사진 아님</title><rect width="800" height="600" fill="#EFF6FF"/><circle cx="656" cy="120" r="252" fill="#DBEAFE" opacity="0.55"/><circle cx="96" cy="570" r="228" fill="#DBEAFE" opacity="0.45"/><rect x="0" y="420" width="800" height="180" fill="#FFFFFF" opacity="0.65"/><ellipse cx="400" cy="360" rx="170" ry="14" fill="#0F1E3D" opacity="0.08"/><g transform="translate(230 60) scale(3.4)">
+    <path d="M10 62 l10 -24 q4 -8 12 -8 h36 q8 0 12 8 l10 24 z" fill="#2563EB"/>
+    <path d="M26 54 l6 -16 q2 -3 6 -3 h24 q4 0 6 3 l6 16 z" fill="#DBEAFE"/>
+    <rect x="6" y="58" width="88" height="20" rx="8" fill="#2563EB"/>
+    <circle cx="28" cy="80" r="10" fill="#1E293B"/><circle cx="72" cy="80" r="10" fill="#1E293B"/>
+    <circle cx="28" cy="80" r="4" fill="#94A3B8"/><circle cx="72" cy="80" r="4" fill="#94A3B8"/>
+    <rect x="10" y="62" width="10" height="6" rx="2" fill="#FCD34D"/><rect x="80" y="62" width="10" height="6" rx="2" fill="#FCD34D"/></g><ellipse cx="80" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(25 420) scale(1.1)">
+    <path d="M14 26 l66 -8 l8 60 l-66 10 z" fill="#FCD34D"/>
+    <path d="M14 26 l66 -8 l4 30 l-66 8 z" fill="#E2E8F0" opacity="0.9"/>
+    <path d="M30 30 l40 -6 M24 58 l56 -8" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/></g><ellipse cx="240" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(185 420) scale(1.1)">
+    <path d="M58 30 l30 -10 v60 l-30 -10 z" fill="#F59E0B" opacity="0.25"/>
+    <rect x="10" y="38" width="44" height="24" rx="6" fill="#1E293B"/>
+    <path d="M54 34 h10 v32 h-10 z" fill="#475569"/>
+    <rect x="22" y="44" width="10" height="12" rx="3" fill="#F59E0B"/></g><ellipse cx="400" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(345 420) scale(1.1)">
+    <rect x="40" y="6" width="20" height="10" rx="3" fill="#2563EB"/>
+    <path d="M36 18 h28 l6 12 v60 a6 6 0 0 1 -6 6 h-28 a6 6 0 0 1 -6 -6 v-60 z" fill="#93C5FD"/>
+    <rect x="30" y="46" width="40" height="22" fill="#FFFFFF" opacity="0.85"/>
+    <path d="M44 52 q6 8 0 12" stroke="#2563EB" stroke-width="3" fill="none"/>
+    <path d="M38 30 v50" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="560" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(505 420) scale(1.1)"><path d="M20 80 l40 -40" stroke="#475569" stroke-width="12" stroke-linecap="round"/><path d="M58 22 a20 20 0 1 0 20 20 l-12 -2 l-6 -6 z" fill="#475569"/></g><ellipse cx="720" cy="526.7" rx="37.400000000000006" ry="5.984000000000001" fill="#0F1E3D" opacity="0.08"/><g transform="translate(665 420) scale(1.1)">
+    <rect x="34" y="12" width="32" height="14" rx="5" fill="none" stroke="#DC2626" stroke-width="5"/>
+    <rect x="8" y="22" width="84" height="66" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/>
+    <rect x="42" y="36" width="16" height="40" rx="3" fill="#DC2626"/><rect x="30" y="48" width="40" height="16" rx="3" fill="#DC2626"/></g></svg>

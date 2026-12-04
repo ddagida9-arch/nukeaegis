@@ -1,0 +1,2 @@
+{"type":"FeatureCollection","metadata":{"count":1},"features":[
+{"type":"Feature","properties":{"mag":3.1,"place":"24 km NE of Pohang, South Korea","time":1793026800000,"updated":1793030400000,"url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000kr01","alert":null,"status":"reviewed","tsunami":0,"dmin":0.2,"magType":"mb","type":"earthquake","title":"M 3.1 - 24 km NE of Pohang, South Korea"},"geometry":{"type":"Point","coordinates":[129.5,36.15,10.0]},"id":"us7000kr01"}]}
