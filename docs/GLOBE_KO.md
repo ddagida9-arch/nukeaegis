@@ -62,7 +62,11 @@ npm run data:geojson -- 측정소목록.csv --kind radiation --source "한국원
 - `node scripts/e2e-globe.cjs` 9/9 — 3D 지구본(원전 5곳 렌더링) ↔ 2D 지도 단추(같은 레이어 5곳), 30 km 반경·대피시설·측정소 안내·CSV 불러오기·잘못된 파일 안내,
   Cesium(ion 요청 0건, 같은 레이어 개수, 끈 레이어 숨김, 위치 이어받기), 브이월드 키 없음 안내, 키 저장→3D 스크립트 주소·레이어 전달(시험용 흉내 스크립트),
   브이월드 바탕지도 타일 주소, 대시보드 메뉴 링크, 휴대폰 화면, 페이지 오류 없음.
-- **실제 브이월드 화면은 인증키가 있어야 확인할 수 있습니다.** 시험은 브이월드 스크립트를 흉내 낸 것으로 했습니다.
+- **실제 브이월드 키로 확인 (2026-12-07)**: 미리보기 주소(https://nuke-aegis-preview.vercel.app)에서 WMTS 위성·기본·하이브리드 타일 200 응답,
+  `vworld3d.html`로 서울 3D(지형·영상·지명, 높이 3.6 km·기울기 45°)가 뜨는 것을 확인했습니다.
+  - 브이월드 3D 시작 스크립트는 뒤따르는 스크립트·스타일시트·인증키 확인 요청을 `http://`로 부릅니다. https 사이트에서는 브라우저가 막으므로
+    `vworld3d.html`이 브이월드 주소만 `https://`로 바꿔 부릅니다(document.write·XHR·fetch·src/href). 바꾸지 않으면 지도가 뜨지 않습니다.
+  - API 3.0은 `new vw.Map()` → `setOption({ mapId, initPosition, … })` → `start()` 순서로 시작해야 Cesium 화면(`ws3d.viewer`)이 생깁니다.
 
 ## 파일
 - 새 파일: `app/globe/page.tsx`, `components/globe/{index.tsx,GlobeApp.tsx,mlView.ts,cesiumView.ts,globe.module.css}`, `lib/globe/layers.ts`,
