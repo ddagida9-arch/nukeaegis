@@ -32,6 +32,12 @@
     if (!key) key = (window.AEGIS_CONFIG && window.AEGIS_CONFIG.vworldApiKey) || '';
     key = String(key).trim();
     window.__vwKey = /^[A-Za-z0-9-]{16,64}$/.test(key) ? key : '';
+    // 브이월드 3D 시작 스크립트는 뒤따르는 파일들을 http:// 주소로 document.write 합니다. https 사이트에서는 브라우저가 이를
+    // 막으므로(혼합 콘텐츠) 브이월드 주소만 https://로 바꿔 씁니다. (2026-12-07 실제 키로 확인: 바꾸면 정상 동작)
+    if (window.__vwKey) {
+      var write = document.write.bind(document);
+      document.write = function (html) { write(String(html).replace(/http:\/\/((?:map|cdn|xdworld\d*|api)\.vworld\.kr)/g, 'https://$1')); };
+    }
     // 브이월드 3D 스크립트는 문서를 읽는 중에 다른 스크립트를 이어서 불러오므로 여기서 바로 넣습니다.
     if (window.__vwKey) document.write('<script src="https://map.vworld.kr/js/webglMapInit.js.do?version=3.0&apiKey=' + encodeURIComponent(window.__vwKey) + '"><\/script>');
   })();
@@ -61,8 +67,16 @@
     var map;
     try {
       var pos = new vw.CameraPosition(new vw.CoordZ(lon, lat, h), new vw.Direction(0, tilt, 0));
-      var bt = vw.BasemapType && (vw.BasemapType.PHOTO_HYBRID || vw.BasemapType.PHOTO || vw.BasemapType.GRAPHIC);
-      map = new vw.Map('vmap', new vw.MapOptions(bt, '', vw.DensityType.FULL, vw.DensityType.BASIC, false, pos, pos));
+      map = new vw.Map();
+      if (typeof map.setOption === 'function' && typeof map.start === 'function') {
+        // API 3.0 방식: 만들고 → 옵션 → 시작
+        map.setOption({ mapId: 'vmap', initPosition: pos, logo: true, navigation: true });
+        map.start();
+      } else {
+        // 예전 방식 (2.0 호환)
+        var bt = vw.BasemapType && (vw.BasemapType.PHOTO_HYBRID || vw.BasemapType.PHOTO || vw.BasemapType.GRAPHIC);
+        map = new vw.Map('vmap', new vw.MapOptions(bt, '', vw.DensityType.FULL, vw.DensityType.BASIC, false, pos, pos));
+      }
     } catch (e) { show('브이월드 3D 지도를 만들지 못했습니다', String(e && e.message || e)); post('error', String(e)); return; }
     // 브이월드 3.0은 Cesium Viewer를 ws3d.viewer 로 내어 줍니다.
     var tries = 0;
@@ -75,6 +89,8 @@
   });
 
   function start(viewer, C) {
+    // 시작 위치를 확실히 맞춤 (initPosition이 무시되는 경우가 있음)
+    try { viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(lon, lat - (h / 111000) * 0.8, h), orientation: { heading: 0, pitch: C.Math.toRadians(tilt), roll: 0 } }); } catch (e) { /* */ }
     var sources = {};
     var payload = new Map();
     function rgb(hex, a) { var m = /^#([0-9a-f]{6})$/i.exec(hex || '') ; var h = m ? m[1] : '38bdf8'; return C.Color.fromBytes(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), Math.round((a == null ? 1 : a) * 255)); }

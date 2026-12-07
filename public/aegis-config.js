@@ -22,7 +22,8 @@ window.AEGIS_CONFIG = {
   // GLOBAL WATCH 글로벌 재난·안보 종합관제 (/globalwatch 메뉴가 품는 화면). https 주소만 받습니다.
   globalWatchUrl: 'https://global-watch-rho.vercel.app/',
   // 지구본·지도 (/globe) — docs/GLOBE_KO.md
-  vworldApiKey: '',
+  // 브이월드 인증키 (2026-12-07 발급). 브이월드에 등록한 서비스 URL에서만 동작합니다 — 새 도메인을 쓰면 브이월드에서 URL을 추가하세요.
+  vworldApiKey: '53C80E6A-978F-45FA-9322-6411E465BF3E',
   globe: {
     layers: [
       // { id: 'my-stations', name: '우리 시 방사선 측정소', kind: 'radiation', url: '/data/geo/my-stations.geojson', color: '#facc15' },

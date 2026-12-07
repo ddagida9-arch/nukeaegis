@@ -32,7 +32,9 @@ window.__vwStubLoaded = true;
     BasemapType: { GRAPHIC: 'g', PHOTO: 'p', PHOTO_HYBRID: 'ph' }, DensityType: { FULL: 'f', BASIC: 'b', EMPTY: 'e' },
     CoordZ: function(x,y,z){ this.x=x; this.y=y; this.z=z; }, Direction: function(h,t,r){ this.h=h; this.t=t; this.r=r; },
     CameraPosition: function(c,d){ this.c=c; this.d=d; }, MapOptions: function(){ window.__vwOpts = Array.prototype.slice.call(arguments); },
-    Map: function(id){ window.__vwMapDiv = id;
+    Map: function(id){ var self = this; window.__vwMapDiv = id;
+      this.setOption = function(o){ window.__vwMapDiv = o.mapId; window.__vwOpt = o; };
+      this.start = function(){ window.__vwStarted = true; };
       var list = [];
       window.ws3d = { viewer: { dataSources: { add: function(d){ list.push(d); }, remove: function(d){ list.splice(list.indexOf(d),1); } },
         scene: { canvas: document.createElement('canvas'), pick: function(){ return null; } },
@@ -53,6 +55,7 @@ window.__vwStubLoaded = true;
     await page.route(/tiles\.openfreemap\.org|gibs\.earthdata\.nasa\.gov|api\.vworld\.kr/, (r) => r.abort());
     await page.route('**/data/shelters/index.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: 1, count: 3, files: { 11: '11.json' }, source: { org: '시험 자료', published_at: '2026-10-31' } }) }));
     await page.route('**/data/shelters/11.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [['시청 지하', '서울 중구', 37.566, 126.978, '', 1200, 500, '중구청', '2026-10-01', null], ['역 지하', '서울 중구', 37.556, 126.972, '', 3000, null, '', '', null], ['bad', '', 'x', 1]] }) }));
+    if (init?.noConfigKey) await page.route('**/aegis-config.js', async (r) => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/vworldApiKey: '[^']*'/, "vworldApiKey: ''") }); });
     await page.route(/map\.vworld\.kr\/js\/webglMapInit/, (r) => r.fulfill({ contentType: 'application/javascript', body: VW_STUB }));
     return page;
   };
@@ -61,7 +64,7 @@ window.__vwStubLoaded = true;
 
   let page;
   await check('3D 지구본으로 열림 · 원전 5곳이 그려짐', async () => {
-    page = await newPage();
+    page = await newPage(undefined, { noConfigKey: true });
     await page.goto(`${base}/globe/`);
     await waitReady(page);
     await page.waitForSelector('[data-layer="nuclear"][data-status="ok"]', { timeout: 20000 });
@@ -156,6 +159,7 @@ window.__vwStubLoaded = true;
     assert.ok(frame.url().includes('lon=129.29') && frame.url().includes('lat=35.32'), frame.url());
     await frame.waitForFunction(() => window.__aegisVworld && window.__aegisVworld.count() >= 5, null, { timeout: 20000 });
     assert.equal(await frame.evaluate(() => window.__vwMapDiv), 'vmap');
+    assert.equal(await frame.evaluate(() => window.__vwStarted), true);   // 3.0 방식: setOption → start
     // 바탕지도에 브이월드가 생김
     await page.click('[data-view-btn="globe"]');
     assert.ok(await page.locator('[data-basemap] option[value="vw-sat"]').count() === 1);
