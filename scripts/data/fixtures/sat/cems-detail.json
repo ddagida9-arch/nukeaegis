@@ -1,0 +1,10 @@
+{"count":1,"next":null,"previous":null,"results":[{"code":"EMSR936","name":"Flood in Ecuador","category":"Flood","countries":[{"name":"Ecuador"}],"reportLink":"https://storymaps.arcgis.com/stories/e067a1c841aa47be8d7ebc3bac998cf4","extent":"POLYGON ((-79.9 -2.4, -79.3 -2.4, -79.3 -1.8, -79.9 -1.8, -79.9 -2.4))","centroid":"POINT (-79.62 -2.11)",
+"aois":[{"name":"Babahoyo","number":1,"products":[
+{"type":"FEP","monitoringNumber":0,"version":{"number":1},"images":[{"sensorName":"Sentinel-1","acquisitionTime":"2026-11-15T23:10:00","resolutionClass":"MR"}],"layers":[
+ {"name":"observedEventA","json":"https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR936/AOI01/FEP_PRODUCT/EMSR936_AOI01_FEP_PRODUCT_observedEventA_v1.json"},
+ {"name":"areaOfInterestA","json":"https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR936/AOI01/FEP_PRODUCT/EMSR936_AOI01_FEP_PRODUCT_areaOfInterestA_v1.json"},
+ {"name":"evil","json":"https://evil.example.com/x.json"},
+ {"name":"traversal","json":"https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/../x.json"}]},
+{"type":"GRA","monitoringNumber":0,"version":{"number":1},"layers":[{"name":"builtUpP","json":"https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR936/AOI01/GRA_PRODUCT/EMSR936_AOI01_GRA_PRODUCT_builtUpP_v1.json"}]},
+{"type":"GRA","monitoringNumber":0,"version":{"number":2},"layers":[{"name":"builtUpP","json":"https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR936/AOI01/GRA_PRODUCT/EMSR936_AOI01_GRA_PRODUCT_builtUpP_v2.json"}]}
+]}]}]}

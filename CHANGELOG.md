@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## GLOBAL WATCH 위성 관측 탭 (코드 버전 5.11.0, 2026-12-07)
+
+자세한 내용: `docs/SATELLITE_KO.md`
+
+- GLOBAL WATCH 위쪽 띠에 **[종합관제] [위성 관측]** 탭. 주소 `/globalwatch/?tab=sat&sat=damage|fire|space`.
+- **재난 피해 지도**: Copernicus EMS Rapid Mapping 최근 발동 40건 → 위성영상 판독 침수·화재 범위, 건물·도로 피해 등급, 분석 구역을 2D 지도에 겹침.
+- **산불 확산**: NASA FIRMS NOAA-20 VIIRS 열점 시간 재생(동아시아 7일 / 전 세계 24시간), 나이별 색, 일별 탐지 수, 큰 산불 지역 8곳
+  (지속 일수·확산 거리 추정), NASA EONET 진행 중 산불 사건(계획 소각 구분).
+- **우주기상**: NOAA SWPC G·R·S 등급과 영향, Kp 관측·3일 예보, GOES X선 6시간, 3일 확률, 경보 원문, 핵 EMP·정전 대비 교육 메모.
+- 서버판은 `/api/sat/cems`·`/api/sat/firms`(허용 값만, 메모리 보관), 정적판은 빌드 때 `npm run data:sat` 스냅샷(`public/data/sat/`, 실패해도 빌드 계속).
+  SWPC·EONET·피해 폴리곤은 브라우저가 직접 받음. 모두 무료·키 없음.
+- 시험: `npm run test:sat` 16/16, `node scripts/e2e-sat.cjs` 서버판 9/9 · 정적판 8/8.
+
 ## 핵무기 백과사전 · 핵폭발 위력 시각화 (코드 버전 5.9.0, 2026-12-02)
 
 자세한 내용: `docs/ENCYCLOPEDIA_KO.md`

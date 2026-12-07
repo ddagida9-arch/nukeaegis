@@ -27,3 +27,4 @@ public/maplibre
 # Cloudflare local state
 .wrangler/
 .build-data/
+public/data/sat/

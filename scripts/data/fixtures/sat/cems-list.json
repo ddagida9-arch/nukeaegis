@@ -1,0 +1,5 @@
+{"count":270,"next":"https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/?limit=2&offset=2","previous":null,"results":[
+{"code":"EMSR936","countries":["Ecuador"],"eventTime":"2026-11-12T23:00:00","name":"Flood in Ecuador","centroid":"POINT (-79.62462476667793 -2.119817476419881)","activationTime":"2026-11-16T17:02:00","category":"Flood","lastUpdate":"2026-11-20T10:00:00","closed":true,"gdacsId":"FL1104167","n_aois":1,"n_products":3},
+{"code":"EMSR937","countries":["Portugal"],"eventTime":"2026-11-18T00:00:00","name":"Mass Movement in Manteigas, Portugal","centroid":"POINT (-7.544756649903161 40.40721481681957)","activationTime":"2026-11-20T14:51:00","category":"Mass movement","lastUpdate":"2026-11-21T09:00:00","closed":true,"gdacsId":null,"n_aois":1,"n_products":1},
+{"code":"BAD1","name":"invalid code","centroid":"POINT (1 1)"},
+{"code":"EMSR001","name":"no centroid","centroid":"POINT (500 1)"}]}

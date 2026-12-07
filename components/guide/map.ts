@@ -25,7 +25,7 @@ export type MapEvents = {
   onMeasure?: (m: number | null) => void;
 };
 
-async function fallbackStyle(theme: Theme): Promise<ML.StyleSpecification> {
+export async function fallbackStyle(theme: Theme): Promise<ML.StyleSpecification> {
   const [{ feature }, topo] = await Promise.all([import('topojson-client'), fetch('/geo/countries-110m.json').then((r) => r.json())]);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const land = feature(topo, (topo as any).objects.countries) as unknown as GeoJSON.FeatureCollection;

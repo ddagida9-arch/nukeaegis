@@ -11,6 +11,8 @@
 
 > **v4.0 새 기능**: 전체 메뉴 포털(`/dashboards`) · 뉴스레터(이중 확인·수신 거부·삭제) · 대시보드 분석 보고서 PDF 결제(건당 3,000원, 토스페이먼츠 / 키 없으면 DEMO) · 익명 방문 통계(IP 미저장) · 관리자 사이트 운영 화면(`/monitor/admin/site`, 2단계 인증) · 개인정보 안내(`/privacy`) · 공통 색상 체계 · 접근성 점검(axe) · Vercel 배포 설정 — [docs/SITE_OPS_KO.md](docs/SITE_OPS_KO.md).
 
+> **v5.11 GLOBAL WATCH 위성 관측** (`/globalwatch/?tab=sat`): 재난 피해 지도(Copernicus EMS) · 산불 확산 재생(NASA FIRMS) · 우주기상(NOAA SWPC) — 무료·키 없음 — [docs/SATELLITE_KO.md](docs/SATELLITE_KO.md).
+
 > **통합 상황실 `/monitor`**: 기상, 재난 시나리오, 방사선·대기확산, 대피 경로, 대피시설 기능을 하나의 3D 지구본(Cesium Viewer 1개)에서 함께 운영합니다.
 > 구조, 설치, 시험 결과는 [docs/INTEGRATION_KO.md](docs/INTEGRATION_KO.md)를 보세요.
 > **보고서**: 시나리오 화면에서 PDF·Word 보고서를 내려받습니다 — [docs/REPORTS_KO.md](docs/REPORTS_KO.md).

@@ -11,6 +11,11 @@ const stash = join(root, '.static-stash');
 const serverOnly = ['app/api', 'app/monitor', 'app/radiation', 'app/shelters', 'app/scenario', 'app/alerts', 'app/newsletter', 'app/pay'];
 const outDir = join(root, 'dist/static/public_html');
 
+// GLOBAL WATCH 위성 관측 스냅샷 (CEMS 피해지도·FIRMS 산불·SWPC·EONET) — 실패해도 빌드는 계속. 끄기: SKIP_SAT_SNAPSHOT=1
+if (process.env.SKIP_SAT_SNAPSHOT !== '1') {
+  try { execSync('npm run -s data:sat', { stdio: 'inherit' }); } catch { console.warn('[build-static] 위성 관측 스냅샷을 만들지 못했습니다 — 화면은 "스냅샷 없음"으로 안내합니다.'); }
+}
+
 if (existsSync(stash)) throw new Error('.static-stash exists — a previous static build did not finish; move its folders back into app/ first.');
 mkdirSync(stash);
 const moved = [];
