@@ -1,6 +1,6 @@
 {
   "name": "korea-nuclear-disaster-simulator",
-  "version": "5.11.0",
+  "version": "5.12.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -34,11 +34,14 @@
     "test:dash": "tsc lib/dash/climateCalc.ts lib/dash/carbonCalc.ts --outDir .test-build/dash --rootDir . --module commonjs --target es2022 --strict --skipLibCheck && node scripts/test-dash.cjs",
     "test:sat": "tsc lib/sat/logic.ts --outDir .test-build/sat --rootDir . --module commonjs --target es2020 --strict --skipLibCheck && node scripts/test-sat.cjs",
     "e2e:sat": "node scripts/e2e-sat.cjs",
+    "test:globe": "tsc lib/globe/layers.ts --outDir .test-build/globe --rootDir . --module commonjs --target es2020 --strict --skipLibCheck && node scripts/test-globe.cjs",
+    "e2e:globe": "node scripts/e2e-globe.cjs",
     "e2e:dash": "node scripts/e2e-dash.cjs",
     "e2e:site": "node scripts/e2e-site.cjs",
     "a11y": "node scripts/a11y-audit.cjs",
     "data:shelters": "tsc lib/guide/shelters.ts lib/guide/regions.ts lib/guide/geo.ts --outDir .build-data --rootDir . --module commonjs --target es2020 --strict --skipLibCheck && node scripts/data/build-shelters.cjs",
     "data:sat": "tsc lib/sat/logic.ts lib/sat/sources.ts --outDir .build-data/sat --rootDir . --module commonjs --target es2022 --lib es2022,dom --strict --skipLibCheck && node scripts/data/build-sat-snapshot.cjs",
+    "data:geojson": "tsc lib/globe/layers.ts --outDir .build-data/globe --rootDir . --module commonjs --target es2020 --strict --skipLibCheck && node scripts/data/build-geojson.cjs",
     "test:guide": "tsc lib/guide/geo.ts lib/guide/share.ts lib/guide/export.ts lib/guide/shelters.ts lib/guide/live.ts lib/science/stats.ts --outDir .test-build/guide --rootDir . --module commonjs --target es2020 --lib es2020,dom --strict --skipLibCheck && node scripts/test-guide.cjs",
     "e2e:guide": "npm run -s data:shelters -- scripts/data/fixtures/shelters-sample.csv --out .test-build/shelters && node scripts/e2e-guide.cjs",
     "test:safe72": "tsc lib/safe72/diagnosis.ts lib/safe72/builder.ts lib/safe72/consultant.ts lib/safe72/library.ts lib/safe72/products.ts lib/safe72/academy.ts lib/safe72/magazine.ts --outDir .test-build/safe72 --rootDir . --module commonjs --target es2020 --strict --skipLibCheck --resolveJsonModule --esModuleInterop && node scripts/test-safe72.cjs",

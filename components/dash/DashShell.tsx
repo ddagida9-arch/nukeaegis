@@ -1,19 +1,20 @@
 'use client';
 // Shared frame of the three dashboards: brand, dashboard tabs, clock, light/dark switch, display settings.
 import { useEffect, useState, type ReactNode } from 'react';
-import { CloudSun, Factory, Globe2, Moon, Radiation, Sun } from 'lucide-react';
+import { CloudSun, Earth, Factory, Globe2, Moon, Radiation, Sun } from 'lucide-react';
 import DisplaySettings from '@/components/safety/DisplaySettings';
 import s from './dash.module.css';
 import { IS_STATIC } from '@/lib/site/config';
 import AegisMark from '@/components/brand/AegisMark';
 import { SocialHeader } from '@/components/brand/Social';
 
-export type DashKey = 'nuclear' | 'climate' | 'carbon' | 'globalwatch' | 'hub' | 'site';
+export type DashKey = 'nuclear' | 'climate' | 'carbon' | 'globalwatch' | 'globe' | 'hub' | 'site';
 const TABS: { k: DashKey; href: string; label: string; icon: typeof Radiation }[] = [
   { k: 'nuclear', href: '/nuclear', label: '핵재난 관제', icon: Radiation },
   { k: 'climate', href: '/climate', label: '기후위기', icon: CloudSun },
   { k: 'carbon', href: '/carbon', label: '탄소배출', icon: Factory },
   { k: 'globalwatch', href: '/globalwatch', label: 'GLOBAL WATCH', icon: Globe2 },
+  { k: 'globe', href: '/globe/', label: '지구본·지도', icon: Earth },
 ];
 const KEY = 'nuke-aegis-dash-theme';
 

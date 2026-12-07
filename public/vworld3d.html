@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>한국 정밀 3D (브이월드) | NUKE AEGIS</title>
+<!--
+  NUKE AEGIS — 브이월드 WebGL 3D 지도 API 3.0 (국토교통부, Cesium 기반)을 띄우는 페이지. /globe 의 "한국 정밀 3D" 화면이 iframe으로 엽니다.
+  - 인증키: 이 브라우저에 저장한 키(localStorage 'nuke-aegis-vworld-key') → 없으면 /aegis-config.js 의 vworldApiKey.
+    브이월드 키는 브이월드 포털에 등록한 서비스 URL(도메인)에서만 동작합니다.
+  - 브이월드 자료(지형·영상·3D 건물)는 브이월드 공식 스크립트가 직접 받습니다. 이 페이지는 타일·모델을 저장하거나 꺼내지 않습니다.
+  - 부모 화면(/globe)이 postMessage로 보낸 GeoJSON 레이어를 같은 색·크기로 그립니다 (같은 출처 메시지만 받음).
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1b33; font: 14px/1.5 Pretendard, system-ui, sans-serif; }
+  #vmap { position: absolute; inset: 0; }
+  #msg { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 24px; text-align: center; color: #dbe7f7; background: #0b1b33; }
+  #msg[hidden] { display: none; }
+  #msg b { font-size: 16px; color: #fff; }
+  #msg a { color: #7dd3fc; }
+  #pick { position: absolute; left: 12px; bottom: 12px; max-width: min(320px, 80vw); padding: 10px 12px; border-radius: 10px; background: rgba(6, 13, 25, 0.9); color: #e6eefb; font-size: 12.5px; }
+  #pick[hidden] { display: none; }
+  #pick b { display: block; font-size: 14px; }
+  #pick button { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: #e6eefb; font-size: 16px; cursor: pointer; }
+</style>
+<script src="/aegis-config.js"></script>
+<script>
+  (function () {
+    var key = '';
+    try { key = localStorage.getItem('nuke-aegis-vworld-key') || ''; } catch (e) { /* 저장소 막힘 */ }
+    if (!key) key = (window.AEGIS_CONFIG && window.AEGIS_CONFIG.vworldApiKey) || '';
+    key = String(key).trim();
+    window.__vwKey = /^[A-Za-z0-9-]{16,64}$/.test(key) ? key : '';
+    // 브이월드 3D 스크립트는 문서를 읽는 중에 다른 스크립트를 이어서 불러오므로 여기서 바로 넣습니다.
+    if (window.__vwKey) document.write('<script src="https://map.vworld.kr/js/webglMapInit.js.do?version=3.0&apiKey=' + encodeURIComponent(window.__vwKey) + '"><\/script>');
+  })();
+</script>
+</head>
+<body>
+<div id="vmap"></div>
+<div id="msg" hidden></div>
+<div id="pick" hidden role="status"><button type="button" aria-label="닫기">×</button><div></div></div>
+<script>
+(function () {
+  var parentOrigin = location.origin;
+  function post(state, message) { try { parent.postMessage({ type: 'aegis-vworld', state: state, message: message || '' }, parentOrigin); } catch (e) { /* */ } }
+  function show(title, body) {
+    var m = document.getElementById('msg'); m.hidden = false; m.textContent = '';
+    var b = document.createElement('b'); b.textContent = title; m.appendChild(b);
+    var p = document.createElement('p'); p.textContent = body; m.appendChild(p);
+    var a = document.createElement('a'); a.href = 'https://www.vworld.kr/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '브이월드 (vworld.kr) 열기'; m.appendChild(a);
+  }
+  var q = new URLSearchParams(location.search);
+  function num(k, d, lo, hi) { var v = Number(q.get(k)); return isFinite(v) && v >= lo && v <= hi ? v : d; }
+  var lon = num('lon', 126.978, 120, 135), lat = num('lat', 37.566, 30, 44), h = num('h', 2500, 150, 2000000), tilt = num('tilt', -45, -90, -10);
+
+  if (!window.__vwKey) { show('브이월드 인증키가 없습니다', '브이월드에 회원가입하고 [오픈API → 인증키 발급]에서 키를 받은 뒤, 지구본·지도 화면의 "브이월드 인증키"에 넣거나 aegis-config.js의 vworldApiKey에 넣어 주세요.'); post('nokey'); return; }
+  window.addEventListener('load', function () {
+    if (!window.vw || !window.vw.Map) { show('브이월드 3D 지도를 불러오지 못했습니다', '인증키가 맞는지, 브이월드에 등록한 서비스 URL(' + location.origin + ')이 이 사이트 주소와 같은지 확인해 주세요.'); post('error', 'vw script not loaded'); return; }
+    var map;
+    try {
+      var pos = new vw.CameraPosition(new vw.CoordZ(lon, lat, h), new vw.Direction(0, tilt, 0));
+      var bt = vw.BasemapType && (vw.BasemapType.PHOTO_HYBRID || vw.BasemapType.PHOTO || vw.BasemapType.GRAPHIC);
+      map = new vw.Map('vmap', new vw.MapOptions(bt, '', vw.DensityType.FULL, vw.DensityType.BASIC, false, pos, pos));
+    } catch (e) { show('브이월드 3D 지도를 만들지 못했습니다', String(e && e.message || e)); post('error', String(e)); return; }
+    // 브이월드 3.0은 Cesium Viewer를 ws3d.viewer 로 내어 줍니다.
+    var tries = 0;
+    (function wait() {
+      var viewer = window.ws3d && window.ws3d.viewer;
+      if (viewer && window.Cesium) { start(viewer, window.Cesium); return; }
+      if (++tries > 80) { post('error', 'ws3d.viewer not found'); return; }
+      setTimeout(wait, 250);
+    })();
+  });
+
+  function start(viewer, C) {
+    var sources = {};
+    var payload = new Map();
+    function rgb(hex, a) { var m = /^#([0-9a-f]{6})$/i.exec(hex || '') ; var h = m ? m[1] : '38bdf8'; return C.Color.fromBytes(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), Math.round((a == null ? 1 : a) * 255)); }
+    function draw(layers) {
+      Object.keys(sources).forEach(function (id) { viewer.dataSources.remove(sources[id], true); delete sources[id]; });
+      payload.clear();
+      (layers || []).forEach(function (l) {
+        if (!l || !l.fc || !Array.isArray(l.fc.features) || !l.visible) return;
+        var st = l.style || {}, ds = new C.CustomDataSource(String(l.id));
+        var fill = rgb(st.color), stroke = rgb(st.stroke), area = rgb(st.color, st.fillOpacity);
+        function info(f) { return { title: f.title || l.name, rows: f.rows || [], layer: l.name }; }
+        function pt(c, f) { var e = ds.entities.add({ position: C.Cartesian3.fromDegrees(c[0], c[1]), point: { pixelSize: (st.radius || 5) * 2, color: fill, outlineColor: stroke, outlineWidth: 1.5, heightReference: C.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY } }); payload.set(e, info(f)); }
+        function ln(cs, f) { var e = ds.entities.add({ polyline: { positions: C.Cartesian3.fromDegreesArray(cs.reduce(function (a, c) { a.push(c[0], c[1]); return a; }, [])), width: st.lineWidth || 2, material: fill, clampToGround: true } }); payload.set(e, info(f)); }
+        function pg(rs, f) { var e = ds.entities.add({ polygon: { hierarchy: C.Cartesian3.fromDegreesArray(rs[0].reduce(function (a, c) { a.push(c[0], c[1]); return a; }, [])), material: area } }); payload.set(e, info(f)); ln(rs[0], f); }
+        l.fc.features.forEach(function (f) {
+          var g = f.geometry; if (!g) return;
+          if (g.type === 'Point') pt(g.coordinates, f);
+          else if (g.type === 'MultiPoint') g.coordinates.forEach(function (c) { pt(c, f); });
+          else if (g.type === 'LineString') ln(g.coordinates, f);
+          else if (g.type === 'MultiLineString') g.coordinates.forEach(function (c) { ln(c, f); });
+          else if (g.type === 'Polygon') pg(g.coordinates, f);
+          else if (g.type === 'MultiPolygon') g.coordinates.forEach(function (c) { pg(c, f); });
+        });
+        viewer.dataSources.add(ds); sources[l.id] = ds;
+      });
+    }
+    var box = document.getElementById('pick');
+    box.querySelector('button').onclick = function () { box.hidden = true; };
+    new C.ScreenSpaceEventHandler(viewer.scene.canvas).setInputAction(function (e) {
+      var hit = viewer.scene.pick(e.position); var p = hit && payload.get(hit.id);
+      if (!p) return;
+      var d = box.querySelector('div'); d.textContent = '';
+      var b = document.createElement('b'); b.textContent = p.title; d.appendChild(b);
+      var s = document.createElement('small'); s.textContent = p.layer; d.appendChild(s);
+      (p.rows || []).forEach(function (r) { var x = document.createElement('div'); x.textContent = r[0] + ' ' + r[1]; d.appendChild(x); });
+      box.hidden = false;
+    }, C.ScreenSpaceEventType.LEFT_CLICK);
+    window.addEventListener('message', function (e) {
+      if (e.origin !== parentOrigin || !e.data || typeof e.data !== 'object') return;
+      if (e.data.type === 'aegis-layers') draw(e.data.layers);
+      if (e.data.type === 'aegis-fly' && isFinite(e.data.lon) && isFinite(e.data.lat)) viewer.camera.flyTo({ destination: C.Cartesian3.fromDegrees(e.data.lon, e.data.lat, e.data.h || 3000) });
+      if (e.data.type === 'aegis-get-view') {
+        var c = viewer.camera.positionCartographic;
+        parent.postMessage({ type: 'aegis-vworld-view', lon: C.Math.toDegrees(c.longitude), lat: C.Math.toDegrees(c.latitude), h: c.height }, parentOrigin);
+      }
+    });
+    window.__aegisVworld = { viewer: viewer, count: function () { var n = 0; Object.keys(sources).forEach(function (k) { n += sources[k].entities.values.length; }); return n; } };
+    post('ready');
+  }
+})();
+</script>
+</body>
+</html>

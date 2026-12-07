@@ -6,6 +6,11 @@
 //                      /pop on the static edition). See docs/POPULATION_KO.md.
 //   apiBase          : optional, Oracle helper API (e.g. 'https://api.example.com'). Empty → static data only.
 //   mapStyle         : optional 2D map styles (MapLibre style URLs). Defaults: OpenFreeMap dark / liberty.
+//   vworldApiKey     : optional, 국토교통부 브이월드 인증키 (https://www.vworld.kr → 회원가입 → 오픈API → 인증키 발급).
+//                      /globe 의 "한국 정밀 3D"(지형·3D 건물)와 브이월드 위성·기본지도에 씁니다. 무료. 브이월드에 등록한
+//                      서비스 URL(이 사이트 도메인)에서만 동작하므로 브라우저에 공개돼도 다른 사이트는 쓸 수 없습니다.
+//   globe.layers     : optional, /globe 에 더할 GeoJSON 레이어. 같은 사이트 경로(/data/geo/파일.geojson) 또는 https 주소.
+//                      kind: shelter(대피시설) | radiation(방사선 측정소) | nuclear(원자력시설) | ring | custom
 //
 // policy — ZERO COST MODE (docs/ZERO-COST-OPERATIONS.md). While zeroCostMode is true every paid feature stays off,
 // whatever its own flag says. Turning a paid feature on is an admin decision that can create charges.
@@ -16,6 +21,13 @@ window.AEGIS_CONFIG = {
   apiBase: '',
   // GLOBAL WATCH 글로벌 재난·안보 종합관제 (/globalwatch 메뉴가 품는 화면). https 주소만 받습니다.
   globalWatchUrl: 'https://global-watch-rho.vercel.app/',
+  // 지구본·지도 (/globe) — docs/GLOBE_KO.md
+  vworldApiKey: '',
+  globe: {
+    layers: [
+      // { id: 'my-stations', name: '우리 시 방사선 측정소', kind: 'radiation', url: '/data/geo/my-stations.geojson', color: '#facc15' },
+    ],
+  },
   mapStyle: { dark: '', light: '' },
   policy: {
     zeroCostMode: true,        // ZERO_COST_MODE

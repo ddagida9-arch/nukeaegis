@@ -1,0 +1,12 @@
+{
+  "type": "FeatureCollection",
+  "name": "대한민국 원자력발전소 (한국수력원자력 5개 본부 부지)",
+  "x_source": "위치: Wikipedia(고리·월성·한빛·한울, 2026-12-07 확인), WRI Global Power Plant Database(새울). 부지 대표 지점이며 원자로별 위치가 아닙니다.",
+  "features": [
+    { "type": "Feature", "properties": { "name": "고리원자력발전소", "영문": "Kori", "소재지": "부산광역시 기장군 장안읍", "운영": "한국수력원자력", "좌표 출처": "Wikipedia" }, "geometry": { "type": "Point", "coordinates": [129.290053, 35.319904] } },
+    { "type": "Feature", "properties": { "name": "새울원자력발전소", "영문": "Saeul (옛 신고리 3–6호기)", "소재지": "울산광역시 울주군 서생면", "운영": "한국수력원자력", "좌표 출처": "WRI Global Power Plant Database" }, "geometry": { "type": "Point", "coordinates": [129.3117, 35.3392] } },
+    { "type": "Feature", "properties": { "name": "월성원자력발전소", "영문": "Wolsong", "소재지": "경상북도 경주시 양남면", "운영": "한국수력원자력", "좌표 출처": "Wikipedia" }, "geometry": { "type": "Point", "coordinates": [129.47778, 35.71667] } },
+    { "type": "Feature", "properties": { "name": "한빛원자력발전소", "영문": "Hanbit (옛 영광)", "소재지": "전라남도 영광군 홍농읍", "운영": "한국수력원자력", "좌표 출처": "Wikipedia" }, "geometry": { "type": "Point", "coordinates": [126.42389, 35.415] } },
+    { "type": "Feature", "properties": { "name": "한울원자력발전소", "영문": "Hanul (옛 울진)", "소재지": "경상북도 울진군 북면", "운영": "한국수력원자력", "좌표 출처": "Wikipedia" }, "geometry": { "type": "Point", "coordinates": [129.38361, 37.09278] } }
+  ]
+}

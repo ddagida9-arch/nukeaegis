@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 지구본 · 지도 — 3D 지구본 ↔ 2D 지도, CesiumJS(ion 미사용), 브이월드 한국 정밀 3D (코드 버전 5.12.0, 2026-12-07)
+
+자세한 내용: `docs/GLOBE_KO.md`
+
+- 새 화면 **/globe**: MapLibre GL JS + OpenFreeMap 지도 하나에서 단추로 3D 지구본(globe) ↔ 2D 지도(mercator). 서울 표시.
+- **3D (Cesium)**: CesiumJS(Apache 2.0)만, Cesium ion 미사용(상업적 이용 가능). 바탕: 내장 Natural Earth II · NASA Blue Marble · 브이월드 위성.
+- **한국 정밀 3D**: 브이월드 WebGL 3D API 3.0(지형·3D 건물) — `aegis-config.js`의 `vworldApiKey` 또는 화면에서 키 입력.
+- GeoJSON 레이어가 네 화면에서 같은 모양: 원자력발전소 5개 부지(출처 표시), 30 km 참고 반경, 환경방사선 측정소(`npm run data:geojson`),
+  민방위 대피시설, `globe.layers` 설정, 사용자 GeoJSON·CSV 불러오기(브라우저 안에서만).
+- 대시보드 탭·전체 메뉴에 **지구본·지도** 링크. 시험: `test:globe` 12/12, `e2e-globe` 9/9.
+
 ## GLOBAL WATCH 위성 관측 탭 (코드 버전 5.11.0, 2026-12-07)
 
 자세한 내용: `docs/SATELLITE_KO.md`

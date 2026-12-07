@@ -46,6 +46,7 @@ const GROUPS: { title: string; sub: string; items: Item[] }[] = [
   { title: '시뮬레이션 · 지도', sub: '3D 지구본 위에서 직접 실행', items: [
     { href: '/', icon: Siren, title: '한국형 핵재난 시뮬레이터', text: '피해·낙진·대피시설·72시간 생존·대피 판단, 14개 언어, 세계 인구 격자' },
     { href: '/explosion', icon: Flame, title: '폭발 시각화', text: '화구·버섯구름·충격파 단계별 교육용 시각화' },
+    { href: '/globe/', icon: Globe2, title: '지구본·지도 (3D ↔ 2D)', text: '단추 하나로 3D 지구본·2D 지도 전환, CesiumJS 3D, 브이월드 한국 정밀 3D, 원전·방사선 측정소·대피시설 레이어' },
     { href: '/earth', icon: Globe2, title: '3D 지구 탐색', text: '국가·도시 검색, 위성·일반 지도, 장소 정보' },
     { href: '/monitor', icon: MonitorDot, title: '통합 상황실', text: '전 세계 재난·기상·방사선·대피 경로·보고서 (서버판)', server: true },
   ] },
