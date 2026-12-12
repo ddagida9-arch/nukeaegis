@@ -21,7 +21,7 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
   # always re-check these so updates reach visitors and installed apps
-  <FilesMatch "^(sw\.js|aegis-config\.js|index\.html|manifest\.webmanifest)$">
+  <FilesMatch "^(sw\.js|aegis-config\.js|aegis-map-link\.js|index\.html|manifest\.webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
