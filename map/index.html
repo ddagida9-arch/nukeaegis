@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f1e">
+<title>효과 반경 지도 | NUKE AEGIS</title>
+<meta name="description" content="위력과 지점을 정하면 폭풍·열복사 영향 반경을 지도 위에 표시하는 교육·훈련용 시각화 도구">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/map/vendor/maplibre-gl.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080f1e; --panel: #0d1a30; --line: #1c2c48;
+    --text: #e6edf7; --muted: #a9b8cc; --accent: #2fd3f0; --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; background: var(--bg); color: var(--text);
+    font: 14px/1.5 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  }
+  #map { flex: 1; min-width: 0; }
+  aside {
+    width: 340px; max-width: 100%; background: var(--panel); border-left: 1px solid var(--line);
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h1 { margin: 0; font: 700 18px 'Chakra Petch', 'IBM Plex Sans KR', sans-serif; letter-spacing: .02em; }
+  .home { color: var(--accent); text-decoration: none; font-size: 13px; }
+  .home:hover { text-decoration: underline; }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 14px 0 0; padding: 12px 0 0; }
+  legend { padding: 0; font-weight: 600; font-size: 13px; color: var(--muted); }
+  label { display: block; margin: 8px 0 4px; font-size: 13px; }
+  .row { display: flex; gap: 6px; }
+  input[type=text], input[type=number], select {
+    width: 100%; padding: 7px 8px; border-radius: 4px; border: 1px solid var(--line);
+    background: #07101f; color: var(--text); font: inherit;
+  }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  button {
+    padding: 8px 12px; border: 0; border-radius: 4px; background: var(--accent); color: #04121f;
+    font: 700 14px inherit; cursor: pointer; white-space: nowrap;
+  }
+  button.ghost { background: #16243d; color: var(--text); font-weight: 500; }
+  button.block { width: 100%; margin-top: 10px; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .legend label { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1px solid rgba(255,255,255,.5); }
+  .legend span.km { margin-left: auto; font: 500 12px 'IBM Plex Mono', monospace; color: var(--muted); }
+  #msg { min-height: 1.4em; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .warn {
+    margin-top: 16px; border-left: 3px solid var(--warn); padding: 8px 10px;
+    background: rgba(251,191,36,.08); color: #fde68a; font-size: 12px; line-height: 1.6;
+  }
+  .maplibregl-ctrl-attrib { font-size: 11px; }
+  @media (max-width: 760px) {
+    body { flex-direction: column; }
+    #map { min-height: 40vh; }
+    aside { width: 100%; height: 48vh; border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="효과 반경 지도"></div>
+
+<aside>
+  <div class="top">
+    <h1>효과 반경 지도</h1>
+    <a class="home" href="/">← 시뮬레이터</a>
+  </div>
+
+  <fieldset>
+    <legend>1. 지점</legend>
+    <label for="q">도시·주소 검색</label>
+    <div class="row">
+      <input type="text" id="q" placeholder="예: 서울시청" autocomplete="off">
+      <button type="button" id="go" class="ghost">이동</button>
+    </div>
+    <label for="preset">또는 프리셋</label>
+    <select id="preset">
+      <option value="">지도를 클릭하거나 마커를 끌어 지정…</option>
+      <option value="126.9780,37.5665">서울</option>
+      <option value="129.0756,35.1796">부산</option>
+      <option value="128.6014,35.8714">대구</option>
+      <option value="126.7052,37.4563">인천</option>
+      <option value="126.8526,35.1595">광주</option>
+      <option value="127.3845,36.3504">대전</option>
+      <option value="126.5312,33.4996">제주</option>
+    </select>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. 위력</legend>
+    <label for="yin">위력: <b id="ylabel">15</b> kt</label>
+    <input type="range" id="yslider" min="-1" max="5" step="0.01" aria-label="위력 슬라이더(로그 척도)">
+    <div class="row" style="margin-top:6px">
+      <input type="number" id="yin" min="0.1" max="100000" step="any" value="15" aria-label="위력(킬로톤)">
+      <button type="button" class="ghost" data-y="15">15 kt</button>
+      <button type="button" class="ghost" data-y="100">100 kt</button>
+      <button type="button" class="ghost" data-y="1000">1 Mt</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. 표시할 영향 반경</legend>
+    <div class="legend" id="legend"></div>
+  </fieldset>
+
+  <button type="button" class="block" id="clear">표시 지우기</button>
+  <button type="button" class="ghost block" id="share">현재 설정 링크 복사</button>
+
+  <p class="warn">
+    교육·훈련용 시각화입니다. 반경은 공개 문헌(Glasstone &amp; Dolan)의 스케일링 법칙에 따른
+    <b>공중폭발 기준 근사치</b>이며 지형·건물·기상은 반영하지 않습니다.
+    정부의 공식 재난경보와 대피 안내를 대체하지 않습니다.
+  </p>
+</aside>
+
+<script src="/map/vendor/maplibre-gl.js"></script>
+<script src="/map/vendor/turf.min.js"></script>
+<script src="/aegis-config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 효과 정의 (공중폭발, Y = kt, 반경 = km) ---------- */
+  var EFFECTS = [
+    { id: 'psi1',     label: '유리창 파손 (≈1 psi)',      color: '#6fa8dc', r: function (Y) { return 2.0 * Math.cbrt(Y); } },
+    { id: 'thermal',  label: '3도 화상 (열복사)',          color: '#f6b26b', r: function (Y) { return 0.648 * Math.pow(Y, 0.41); } },
+    { id: 'psi5',     label: '일반 건물 붕괴 (≈5 psi)',    color: '#e06666', r: function (Y) { return 0.65 * Math.cbrt(Y); } },
+    { id: 'psi20',    label: '강화 구조물 파괴 (≈20 psi)', color: '#b30000', r: function (Y) { return 0.20 * Math.cbrt(Y); } },
+    { id: 'fireball', label: '화구',                       color: '#ffffff', r: function (Y) { return 0.0335 * Math.pow(Y, 0.4); } }
+  ];
+
+  var cfg = window.AEGIS_CONFIG || {};
+  var DEFAULT = { lng: 126.9780, lat: 37.5665, y: 15 };
+
+  /* ---------- URL 에서 초기 상태 읽기 (?lng=&lat=&y=) ---------- */
+  var qs = new URLSearchParams(location.search);
+  function num(v, d, lo, hi) { var n = parseFloat(v); return isFinite(n) && n >= lo && n <= hi ? n : d; }
+  var state = {
+    lng: num(qs.get('lng'), DEFAULT.lng, -180, 180),
+    lat: num(qs.get('lat'), DEFAULT.lat, -85, 85),
+    y:   num(qs.get('y'),   DEFAULT.y,   0.1, 100000)
+  };
+
+  /* ---------- 지도 ---------- */
+  var tiles = cfg.mapTileUrl || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  var attribution = cfg.mapAttribution || '© OpenStreetMap contributors';
+  var map = new maplibregl.Map({
+    container: 'map',
+    style: { version: 8,
+      sources: { base: { type: 'raster', tiles: [tiles], tileSize: 256, attribution: attribution } },
+      layers: [{ id: 'base', type: 'raster', source: 'base' }] },
+    center: [state.lng, state.lat], zoom: 9
+  });
+  map.addControl(new maplibregl.NavigationControl(), 'bottom-right');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }));
+
+  var marker = new maplibregl.Marker({ draggable: true, color: '#2fd3f0' })
+    .setLngLat([state.lng, state.lat]).addTo(map);
+
+  /* ---------- UI ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var legend = $('legend'), slider = $('yslider'), yin = $('yin'), ylabel = $('ylabel'), msg = $('msg');
+  var checks = {}, kmEls = {};
+
+  EFFECTS.forEach(function (e) {
+    var lab = document.createElement('label');
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
+    var dot = document.createElement('i'); dot.style.background = e.color;
+    var tx = document.createElement('span'); tx.textContent = e.label;
+    var km = document.createElement('span'); km.className = 'km';
+    lab.append(cb, dot, tx, km);
+    legend.appendChild(lab);
+    checks[e.id] = cb; kmEls[e.id] = km;
+    cb.addEventListener('change', function () { draw(false); });
+  });
+
+  function setYield(y) {
+    state.y = y; yin.value = y; ylabel.textContent = y;
+    slider.value = Math.log10(Math.max(y, 0.1));
+  }
+  setYield(state.y);
+
+  slider.addEventListener('input', function () {
+    setYield(+Math.pow(10, slider.value).toFixed(2)); draw(false);
+  });
+  yin.addEventListener('change', function () {
+    var y = num(yin.value, state.y, 0.1, 100000); setYield(y); draw(false);
+  });
+  document.querySelectorAll('[data-y]').forEach(function (b) {
+    b.addEventListener('click', function () { setYield(+b.dataset.y); draw(false); });
+  });
+
+  $('preset').addEventListener('change', function (ev) {
+    if (!ev.target.value) return;
+    var p = ev.target.value.split(',').map(Number);
+    place(p[0], p[1], true);
+  });
+  $('clear').addEventListener('click', clearLayers);
+  $('share').addEventListener('click', function () {
+    var u = location.origin + location.pathname + '?lng=' + state.lng.toFixed(5) +
+            '&lat=' + state.lat.toFixed(5) + '&y=' + state.y;
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(
+      function () { msg.textContent = '링크를 복사했습니다.'; },
+      function () { msg.textContent = u; });
+  });
+
+  /* 도시·주소 검색 (OpenStreetMap Nominatim, 가벼운 사용 한정) */
+  function search() {
+    var q = $('q').value.trim(); if (!q) return;
+    msg.textContent = '검색 중…';
+    fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ko&q=' + encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (a) {
+        if (!a.length) { msg.textContent = '검색 결과가 없습니다.'; return; }
+        place(+a[0].lon, +a[0].lat, true);
+        msg.textContent = a[0].display_name;
+      })
+      .catch(function () { msg.textContent = '검색에 실패했습니다. 지도를 직접 클릭해 지점을 지정하세요.'; });
+  }
+  $('go').addEventListener('click', search);
+  $('q').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') search(); });
+
+  map.on('click', function (ev) { place(ev.lngLat.lng, ev.lngLat.lat, false); });
+  marker.on('dragend', function () { var p = marker.getLngLat(); place(p.lng, p.lat, false); });
+
+  function place(lng, lat, fly) {
+    state.lng = lng; state.lat = lat;
+    marker.setLngLat([lng, lat]);
+    if (fly) map.flyTo({ center: [lng, lat], zoom: 9 });
+    draw(true);
+  }
+
+  /* ---------- 그리기 ---------- */
+  function clearLayers() {
+    EFFECTS.forEach(function (e) {
+      ['fill', 'line'].forEach(function (t) { if (map.getLayer(e.id + '-' + t)) map.removeLayer(e.id + '-' + t); });
+      if (map.getSource(e.id)) map.removeSource(e.id);
+      kmEls[e.id].textContent = '';
+    });
+  }
+
+  function draw(fit) {
+    if (!map.isStyleLoaded()) { map.once('idle', function () { draw(fit); }); return; }
+    clearLayers();
+    var c = [state.lng, state.lat], Y = state.y, out = [];
+
+    EFFECTS.slice().sort(function (a, b) { return b.r(Y) - a.r(Y); }).forEach(function (e) {
+      var r = e.r(Y);
+      kmEls[e.id].textContent = r.toFixed(r < 10 ? 2 : 1) + ' km';
+      if (!checks[e.id].checked) return;
+      map.addSource(e.id, { type: 'geojson', data: turf.circle(c, r, { steps: 128, units: 'kilometers' }) });
+      map.addLayer({ id: e.id + '-fill', type: 'fill', source: e.id, paint: { 'fill-color': e.color, 'fill-opacity': 0.22 } });
+      map.addLayer({ id: e.id + '-line', type: 'line', source: e.id, paint: { 'line-color': e.color, 'line-width': 2 } });
+      out.push({ id: e.id, label: e.label, radius_km: +r.toFixed(3), area_km2: +(Math.PI * r * r).toFixed(2) });
+    });
+
+    if (fit && out.length) {
+      var big = Math.max.apply(null, out.map(function (o) { return o.radius_km; }));
+      var b = turf.bbox(turf.circle(c, big, { units: 'kilometers' }));
+      map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 60, duration: 600 });
+    }
+    emit({ center: { lng: state.lng, lat: state.lat }, yield_kt: Y, effects: out });
+  }
+
+  /* ---------- AEGIS 연동 지점 ---------- */
+  function emit(s) {
+    window.dispatchEvent(new CustomEvent('aegis:map-state', { detail: s }));
+    if (window.parent !== window) window.parent.postMessage({ type: 'aegis:map-state', state: s }, location.origin);
+  }
+  // 분석 결과(GeoJSON FeatureCollection)를 지도에 점으로 올립니다: window.aegisMap.showResult(geojson)
+  window.aegisMap = {
+    map: map,
+    showResult: function (geojson) {
+      if (map.getSource('aegis')) { map.getSource('aegis').setData(geojson); return; }
+      map.addSource('aegis', { type: 'geojson', data: geojson });
+      map.addLayer({ id: 'aegis-points', type: 'circle', source: 'aegis',
+        paint: { 'circle-radius': 6, 'circle-color': '#00c2a8', 'circle-stroke-width': 1, 'circle-stroke-color': '#fff' } });
+    }
+  };
+
+  map.on('load', function () { draw(true); });
+})();
+</script>
+</body>
+</html>
